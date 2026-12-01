@@ -137,7 +137,7 @@ La **divisibilitat** és la branca de l'aritmètica que estudia les condicions p
 
 Diem que dos nombres naturals estan emparentats per la **relació de divisibilitat** quan la divisió del primer entre el segon és **exacta** (el residu és $0$):
 
-\text{Si } a : b = c \quad (\text{residu } 0) \iff a = b \cdot c
+$$\text{Si } a : b = c \quad (\text{residu } 0) \iff a = b \cdot c$$
 
 En aquest cas, podem expressar aquesta mateixa relació de tres formes equivalents:
 1. **a és múltiple de b:** Perquè s'obté multiplicant b per un altre nombre natural c.
@@ -155,7 +155,7 @@ En aquest cas, podem expressar aquesta mateixa relació de tres formes equivalen
 
 Els **múltiples** d'un nombre s'obtenen multiplicant aquest nombre per qualsevol nombre natural ($0, 1, 2, 3, 4, \dots$):
 
-\dot{a} \text{ o } \text{Múlt}(a) = \{a \cdot 0, a \cdot 1, a \cdot 2, a \cdot 3, \dots\}
+$$\dot{a} \text{ o } \text{Múlt}(a) = \{a \cdot 0, a \cdot 1, a \cdot 2, a \cdot 3, \dots\}$$
 
 - **Propietats dels múltiples:**
   - Tot nombre té **infinits múltiples**.
@@ -163,7 +163,7 @@ Els **múltiples** d'un nombre s'obtenen multiplicant aquest nombre per qualsevo
   - Tot nombre és múltiple de si mateix: $a \cdot 1 = a$.
 
 > **Exemple:** Múltiples de $7$:  
-> $\text{Múlt}(7) = \{0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, \dots\}
+> $\text{Múlt}(7) = \{0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, \dots\}$
 
 ---
 
@@ -180,14 +180,14 @@ Un nombre b és **divisor** de a si la divisió $a : b$ no té residu.
 Dividim el nombre successivament entre $1, 2, 3, 4, \dots$ fins que el quocient siga menor o igual que el divisor:
 
 > **Exemple:** Calculem tots els divisors de $36$:
-> - $36 : 1 = 36 \longrightarrow$ divisors: **$1i36$**
-> - $36 : 2 = 18 \longrightarrow$ divisors: **$2i18$**
-> - $36 : 3 = 12 \longrightarrow$ divisors: **$3i12$**
-> - $36 : 4 = 9 \longrightarrow$ divisors: **$4i9$**
+> - $36 : 1 = 36 \longrightarrow$ divisors: **$1$ i $36$**
+> - $36 : 2 = 18 \longrightarrow$ divisors: **$2$ i $18$**
+> - $36 : 3 = 12 \longrightarrow$ divisors: **$3$ i $12$**
+> - $36 : 4 = 9 \longrightarrow$ divisors: **$4$ i $9$**
 > - $36 : 5$ no és exacta (residu $1$).
 > - $36 : 6 = 6 \longrightarrow$ divisor: **$6$**
 > 
-> $\text{Div}(36) = \{1, 2, 3, 4, 6, 9, 12, 18, 36\}
+> $\text{Div}(36) = \{1, 2, 3, 4, 6, 9, 12, 18, 36\}$
 
 ---
 
@@ -262,7 +262,7 @@ $$\{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, \dots\}$$
   - El **$2$ és l'únic nombre primer parell** (tots els altres parells es poden dividir entre 2).
   - El nombre **$1$ no és ni primer ni compost**, ja que només té un únic divisor (ell mateix).
 - **Nombre Compost:** És aquell que té **més de dos divisors** (es pot expressar com a producte d'altres nombres menors que ell).
-$$\{4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, \dots\}
+$$\{4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, \dots\}$$
 
 ---
 
@@ -296,21 +296,24 @@ El **garbell d'Eratòstenes** és un mètode clàssic ideat en l'antiga Grècia 
 Trassem una ratlla vertical. A l'esquerra escrivim el nombre i a la dreta anem provant successivament amb els nombres primers en ordre creixent ($2, 3, 5, 7, 11, \dots$):
 
 ##### Exemple 1: Descomposició de $60$
-$$\begin{array}{r|l}
+$$
+\begin{array}{r|l}
 60 & 2 \\
 30 & 2 \\
 15 & 3 \\
 5 & 5 \\
 1 & 
 \end{array}
+$$
 
 El nombre $60$ factoritzat s'escriu:
-$$60 = 2 \cdot 2 \cdot 3 \cdot 5 = \mathbf{2^2 \cdot 3 \cdot 5}
+$$60 = 2 \cdot 2 \cdot 3 \cdot 5 = \mathbf{2^2 \cdot 3 \cdot 5}$$
 
 ---
 
 ##### Exemple 2: Descomposició de $180$
-$$\begin{array}{r|l}
+$$
+\begin{array}{r|l}
 180 & 2 \\
 90 & 2 \\
 45 & 3 \\
@@ -318,13 +321,15 @@ $$\begin{array}{r|l}
 5 & 5 \\
 1 & 
 \end{array}
+$$
 
-180 = \mathbf{2^2 \cdot 3^2 \cdot 5}
+$$180 = \mathbf{2^2 \cdot 3^2 \cdot 5}$$
 
 ---
 
 ##### Exemple 3: Descomposició de $504$
-$$\begin{array}{r|l}
+$$
+\begin{array}{r|l}
 504 & 2 \\
 252 & 2 \\
 126 & 2 \\
@@ -333,8 +338,9 @@ $$\begin{array}{r|l}
 7 & 7 \\
 1 & 
 \end{array}
+$$
 
-504 = \mathbf{2^3 \cdot 3^2 \cdot 7}
+$$504 = \mathbf{2^3 \cdot 3^2 \cdot 7}$$
 
 ---
 
@@ -401,12 +407,12 @@ El càlcul del Màxim Comú Divisor i del Mínim Comú Múltiple és una eina cl
 El **Màxim Comú Divisor** de dos o més nombres és el **més gran dels divisors que tenen en comú**.
 
 #### A) Mètode per Llistat de Divisors
-Vegem els divisors de $12i18$:
+Vegem els divisors de $12$ i $18$:
 - $\text{Div}(12) = \{1, 2, 3, 4, \mathbf{6}, 12\}$
 - $\text{Div}(18) = \{1, 2, 3, \mathbf{6}, 9, 18\}$
 - Divisors comuns: $\{1, 2, 3, \mathbf{6}\}$
 - El més gran de tots és el **$6$**:
-$$\text{MCD}(12, 18) = \mathbf{6}
+$$\text{MCD}(12, 18) = \mathbf{6}$$
 
 #### B) Mètode Òptim per Descomposició en Factors Primers
 
@@ -421,8 +427,8 @@ $$\text{MCD}(12, 18) = \mathbf{6}
    - $72 = 2^3 \cdot 3^2$
    - $108 = 2^2 \cdot 3^3$
 2. Factors comuns: El $2$ i el $3$.
-3. Menors exponents: $2^2i3^2$.
-$$\text{MCD}(72, 108) = 2^2 \cdot 3^2 = 4 \cdot 9 = \mathbf{36}
+3. Menors exponents: $2^2$ i $3^2$.
+$$\text{MCD}(72, 108) = 2^2 \cdot 3^2 = 4 \cdot 9 = \mathbf{36}$$
 
 > [!NOTE]
 > ### Nombres Primers Entre Si
@@ -436,12 +442,12 @@ $$\text{MCD}(72, 108) = 2^2 \cdot 3^2 = 4 \cdot 9 = \mathbf{36}
 El **Mínim Comú Múltiple** de dos o més nombres és el **més petit dels seus múltiples comuns positius** (sense comptar el zero).
 
 #### A) Mètode per Llistat de Múltiples
-Vegem els múltiples positius de $4i6$:
+Vegem els múltiples positius de $4$ i $6$:
 - $\text{Múlt}(4) = \{4, 8, \mathbf{12}, 16, 20, \mathbf{24}, 28, 32, \mathbf{36}, \dots\}$
 - $\text{Múlt}(6) = \{6, \mathbf{12}, 18, \mathbf{24}, 30, \mathbf{36}, \dots\}$
 - Múltiples comuns: $\{12, 24, 36, \dots\}$
 - El més petit és el **$12$**:
-$$\text{MCM}(4, 6) = \mathbf{12}
+$$\text{MCM}(4, 6) = \mathbf{12}$$
 
 #### B) Mètode Òptim per Descomposició en Factors Primers
 
@@ -455,9 +461,9 @@ $$\text{MCM}(4, 6) = \mathbf{12}
 1. Descomposem:
    - $72 = 2^3 \cdot 3^2$
    - $108 = 2^2 \cdot 3^3$
-2. Factors comuns i no comuns: $2i3$.
-3. Majors exponents: $2^3i3^3$.
-$$\text{MCM}(72, 108) = 2^3 \cdot 3^3 = 8 \cdot 27 = \mathbf{216}
+2. Factors comuns i no comuns: $2$ i $3$.
+3. Majors exponents: $2^3$ i $3^3$.
+$$\text{MCM}(72, 108) = 2^3 \cdot 3^3 = 8 \cdot 27 = \mathbf{216}$$
 
 ---
 
@@ -471,10 +477,10 @@ $$\text{MCM}(72, 108) = 2^3 \cdot 3^3 = 8 \cdot 27 = \mathbf{216}
 #### Propietat Fonamental per a Dos Nombres
 Per a qualsevol parella de nombres naturals a i b, el producte del seu MCD pel seu MCM és exactament igual al producte dels dos nombres:
 
-\text{MCD}(a, b) \cdot \text{MCM}(a, b) = a \cdot b
+$$\text{MCD}(a, b) \cdot \text{MCM}(a, b) = a \cdot b$$
 
-Comprovació amb $72i108$:
-$$36 \cdot 216 = 7.776 \qquad \text{i} \qquad 72 \cdot 108 = 7.776 \quad \checkmark
+Comprovació amb $72$ i $108$:
+$$36 \cdot 216 = 7.776 \qquad \text{i} \qquad 72 \cdot 108 = 7.776 \quad \checkmark$$
 
 ---
 
@@ -588,7 +594,7 @@ Saber si un problema de la vida real es resol mitjançant el **Màxim Comú Divi
 > - Quantes garrafes faran falta en total?
 
 **Resolució:**
-1. Calculem l'**MCD** de $240i360$:
+1. Calculem l'**MCD** de $240$ i $360$:
    - $240 = 2^4 \cdot 3 \cdot 5$
    - $360 = 2^3 \cdot 3^2 \cdot 5$
    - $\text{MCD}(240, 360) = 2^3 \cdot 3 \cdot 5 = 8 \cdot 3 \cdot 5 = \mathbf{120\text{ litres}}$
@@ -604,7 +610,7 @@ Saber si un problema de la vida real es resol mitjançant el **Màxim Comú Divi
 > **Enunciat:** En un rètol lluminós hi ha tres circuits de neó: el primer s'encén cada 8 segons, el segon cada 12 segons i el tercer cada 18 segons. A les $20:00\text{ h}$ s'han encés tots tres simultàniament. Cada quants segons s'encendran alhora?
 
 **Resolució:**
-1. Calculem l'**MCM** de $8, 12i18$:
+1. Calculem l'**MCM** de $8$, $12$ i $18$:
    - $8 = 2^3$
    - $12 = 2^2 \cdot 3$
    - $18 = 2 \cdot 3^2$

@@ -905,7 +905,7 @@ L'aparell d'alta precisió que detecta i registra els moviments del sòl s'anome
 | :--- | :--- | :--- |
 | **Què mesura exactament?** | La **quantitat total d'energia alliberada** pel terratrèmol a l'hipocentre. | Els **danys materials i efectes destructius** produïts a la superfície sobre edificis i persones. |
 | **Com s'obté?** | És una mesura **objectiva i instrumental** calculada a partir dels **sismògrafs**. | És una avaluació **observacional** dels danys reals després del sisme. |
-| **Com s'expressa?** | Amb **nombres decimals** (ex: magnitud $5{,}2o7{,}8$). No té límit superior teòric, tot i que a la pràctica no supera $\sim 9{,}5$. | Amb **nombres romans de l'I al XII** (des d'I = no percebut fins a XII = destrucció total). |
+| **Com s'expressa?** | Amb **nombres decimals** (ex: magnitud $5{,}2$ o $7{,}8$). No té límit superior teòric, tot i que a la pràctica no supera $\sim 9{,}5$. | Amb **nombres romans de l'I al XII** (des d'I = no percebut fins a XII = destrucció total). |
 | **Varia segons la ciutat o el tipus d'edifici?** | **NO.** Un terratrèmol té una **única magnitud** (allibera una quantitat fixa d'energia). | **SÍ.** La intensitat és màxima prop de l'epicentre o en edificis mal construïts, i disminueix en allunyar-nos-en. |
 
 > **Nota sobre l'Escala de Richter:** És una escala **logarítmica**: cada grau que puja equival a multiplicar per **$\sim 32$ vegades l'energia alliberada**. Així, un sisme de magnitud $7$ allibera 32 vegades més energia que un de magnitud $6$, i unes 1.000 vegades més energia que un de magnitud $5$!
