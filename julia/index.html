@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App de Júlia · 2n de Primària</title>
+  <meta name="description" content="Espai interactiu de jocs i pràctica per a 2n de Primària: Matemàtiques, Rellotge i Euros, Valencià, Castellà, Anglés, Medi, Música i Art, i Lògica.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff6b6b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38'%3E%F0%9F%90%9E%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./mega.css">
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- CAPÇALERA SUPERIOR -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button type="button" id="btn-home-logo" class="brand-btn" aria-label="Tornar a l'inici de l'App de Júlia">
+        <span class="brand-mascot" id="header-mascot" aria-hidden="true">🐞</span>
+        <span class="brand-text">
+          <span class="brand-title">App de Júlia</span>
+          <span class="brand-sub">2n de Primària · Juga i aprén!</span>
+        </span>
+      </button>
+
+      <div class="header-stats" aria-label="Progrés del jugador">
+        <button type="button" id="btn-profile-switch" class="profile-pill-btn" title="Canviar o afegir jugador">
+          <span id="profile-pill-avatar" aria-hidden="true">🐞</span>
+          <span id="profile-pill-name">Júlia</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="stat-pill stat-stars" title="Estreles aconseguides">
+          <span aria-hidden="true">⭐</span>
+          <span id="stat-stars">0</span>
+        </div>
+        <div class="stat-pill stat-streak" title="Ratxa d'encerts seguits">
+          <span aria-hidden="true">🔥</span>
+          <span id="stat-streak">0</span>
+        </div>
+        <button type="button" id="btn-mascots" class="icon-btn" title="Triar mascota" aria-label="Triar la teua mascota">
+          <span id="btn-mascot-icon" aria-hidden="true">🦄</span>
+        </button>
+        <button type="button" id="btn-badges" class="icon-btn" title="Àlbum de medalles" aria-label="Obrir l'àlbum de medalles">
+          <span aria-hidden="true">🏆</span>
+          <span id="stat-badges-count" class="badge-mini">0</span>
+        </button>
+        <button type="button" id="btn-sound" class="icon-btn" title="Activar o silenciar sons" aria-label="Activar o silenciar sons" aria-pressed="true">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+        <button type="button" id="btn-parent" class="icon-btn icon-btn-subtle" title="Racó del Papà (progrés i nivell)" aria-label="Obrir el Racó del Papà">
+          <span aria-hidden="true">⚙️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- PESTANYES PRINCIPALS: AVENTURA · PRÀCTICA · CROMOS FUTBOL · BOTIGA -->
+    <nav id="main-tabs" class="main-tabs" aria-label="Mode de joc">
+      <button type="button" class="main-tab active" id="tab-adventure" data-tab="adventure">
+        <span aria-hidden="true">🗺️</span> Aventura (8 Regnes)
+      </button>
+      <button type="button" class="main-tab" id="tab-home" data-tab="home">
+        <span aria-hidden="true">🎮</span> Pràctica Lliure
+      </button>
+      <button type="button" class="main-tab" id="tab-album" data-tab="album">
+        <span aria-hidden="true">⚽</span> Cromos Futbol
+        <span id="tab-packs-badge" class="pack-badge-pill hidden">0 🎁</span>
+      </button>
+      <button type="button" class="main-tab" id="tab-shop" data-tab="shop">
+        <span aria-hidden="true">🛍️</span> Botiga i Mascota
+      </button>
+      <button type="button" class="main-tab" id="tab-leaderboard" data-tab="leaderboard">
+        <span aria-hidden="true">🏆</span> Classificació
+      </button>
+    </nav>
+
+    <!-- VISTA 0: MAPA D'AVENTURA TIPO MARIO -->
+    <section id="view-adventure" class="view active" aria-labelledby="adv-title">
+      <div class="hero-card hero-adventure">
+        <button type="button" id="adv-mascot-btn" class="hero-mascot-wrap" title="Canviar de mascota!" aria-label="Canviar de mascota">
+          <div class="hero-mascot-bubble" id="adv-mascot">🐞</div>
+        </button>
+        <div class="hero-copy">
+          <h1 id="adv-title">L'Aventura de Júlia! 🗺️</h1>
+          <p id="adv-subtitle">Supera cada casella del camí per a obrir castells, cofres i regnes nous!</p>
+          <div class="adv-summary-pills">
+            <span class="adv-pill" id="adv-levels-done">🏁 0 / 24 nivells</span>
+            <span class="adv-pill" id="adv-map-stars">⭐ 0 / 72 estreles del mapa</span>
+            <button type="button" class="diff-pill" id="btn-jump-current">▶️ Jugar el meu nivell actual</button>
+            <button type="button" class="diff-pill" id="btn-super-mix">🎲 Aventura Aleatòria Mix!</button>
+            <button type="button" class="wheel-btn-pill" id="btn-open-wheel">🎰 Ruleta Màgica (<span id="wheel-spins-count">1</span>)</button>
+          </div>
+          <!-- MISSIÓ DEL DIA -->
+          <div class="daily-mission-bar" id="daily-mission-bar-adv">
+            <div class="daily-mission-top">
+              <span id="daily-mission-label-adv">🎯 Missió de hui: 0 / 10 encerts</span>
+              <span id="daily-mission-reward-adv" class="daily-reward-pill">🎁 Cofre +5 ⭐</span>
+            </div>
+            <div class="daily-track">
+              <div class="daily-fill" id="daily-mission-fill-adv"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAPA VISUAL DELS 5 REGNES -->
+      <div id="adventure-map-container" class="adventure-map-container"></div>
+
+      <footer class="app-footer">
+        <span>Fet amb ❤️ per a Júlia · 2n de Primària · Aventura + 48 jocs</span>
+        <a href="../" class="portal-back-link">← Tornar al Portal Docent</a>
+      </footer>
+    </section>
+
+    <!-- VISTA 1: PORTADA / SELECCIÓ D'ASSIGNATURES (PRÀCTICA LLIURE) -->
+    <section id="view-home" class="view" aria-labelledby="home-greeting">
+      <div class="hero-card">
+        <button type="button" id="hero-mascot-btn" class="hero-mascot-wrap" title="Canviar de mascota!" aria-label="Canviar de mascota">
+          <div class="hero-mascot-bubble" id="hero-mascot">🐞</div>
+        </button>
+        <div class="hero-copy">
+          <h1 id="home-greeting">Hola, Júlia! Què practiquem hui?</h1>
+          <p id="mascot-home-msg">Tria un dels 8 mons per a jugar, aprendre i desbloquejar mascotes i medalles!</p>
+          <div class="difficulty-bar" role="group" aria-label="Nivell de dificultat">
+            <span class="diff-label">Nivell:</span>
+            <button type="button" class="diff-pill" data-level="easy">🌱 Fàcil</button>
+            <button type="button" class="diff-pill active" data-level="medium">🌟 Mitjà</button>
+            <button type="button" class="diff-pill" data-level="hard">🚀 Repte</button>
+          </div>
+          <!-- AVÍS MODE ENTRENAMENT (SENSE RECOMPENSES) -->
+          <div class="training-notice-banner">
+            <span aria-hidden="true">🏋️</span>
+            <span><strong>Mode Entrenament:</strong> ací practiques lliurement sense pressió! Les ⭐, ⚽ Sobres, 🏅 Medalles i 🎰 Ruleta es guanyen al <strong>🗺️ Mapa d'Aventura</strong>!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subjects-grid" id="subjects-grid">
+        <button type="button" class="subject-card theme-math" data-subject="math">
+          <div class="subject-icon" aria-hidden="true">🔢</div>
+          <div class="subject-body">
+            <h2>Matemàtiques</h2>
+            <p>Sumes, restes, taules, C·D·U, amics del 100, geometria, problemes i contrarellotge!</p>
+          </div>
+          <div class="subject-footer">
+            <span class="subject-progress" id="prog-math">0 encerts</span>
+            <span class="subject-play">Jugar →</span>
+          </div>
+        </button>
+
+        <button type="button" class="subject-card theme-clock" data-subject="clock">
+          <div class="subject-icon" aria-hidden="true">⏰</div>
+          <div class="subject-body">
+            <h2>Rellotge i Euros</h2>
+            <p>Llig i mou les busques del rellotge, compta euros, torna el canvi i calendari!</p>
+          </div>
+          <div class="subject-footer">
+            <span class="subject-progress" id="prog-clock">0 encerts</span>
+            <span class="subject-play">Jugar →</span>
+          </div>
+        </button>
+
+        <button type="button" class="subject-card theme-valencia" data-subject="valencia">
+          <div class="subject-icon" aria-hidden="true">📖</div>
+          <div class="subject-body">
+            <h2>Valencià</h2>
+            <p>Ortografia, síl·labes, contraris, frases, dictat amb veu i 12 mini-històries!</p>
+          </div>
+          <div class="subject-footer">
+            <span class="subject-progress" id="prog-valencia">0 encerts</span>
+            <span class="subject-play">Jugar →</span>
+          </div>
+        </button>
+
+        <button type="button" class="subject-card theme-castella" data-subject="castella">
+          <div class="subject-icon" aria-hidden="true">✏️</div>
+          <div class="subject-body">
+            <h2>Castellà</h2>
+            <p>Ortografía, gramática, sílabas, palabras compuestas y lectura comprensiva.</p>
+          </div>
+          <div class="subject-footer">
+            <span class="subject-progress" id="prog-castella">0 encerts</span>
+            <span class="subject-play">Jugar →</span>
+          </div>
+        </button>
+
+        <button type="button" class="subject-card theme-english" data-subject="english">
+          <div class="subject-icon" aria-hidden="true">🇬🇧</div>
+          <div class="subject-body">
+            <h2>Anglés</h2>
+            <p>Animals, menjar, roba, casa, escola, dies, oratge i frases amb veu real!</p>
+          </div>
+          <div class="subject-footer">
+            <span class="subject-progress" id="prog-english">0 encerts</span>
+            <span class="subject-play">Play →</span>
+          </div>
+        </button>
+
+        <button type="button" class="subject-card theme-medi" data-subject="medi">
+          <div class="subject-icon" aria-hidden="true">🌍</div>
+          <div class="subject-body">
+            <h2>Medi i Natura</h2>
+            <p>Animals, plantes, cos humà, reciclatge, l'espai, oficis i la nostra terra!</p>
+          </div>
+          <div class="subject-footer">
+            <span class="subject-progress" id="prog-medi">0 encerts</span>
+            <span class="subject-play">Jugar →</span>
+          </div>
+        </button>
+
+        <button type="button" class="subject-card theme-music" data-subject="music">
+          <div class="subject-icon" aria-hidden="true">🎵</div>
+          <div class="subject-body">
+            <h2>Música i Art</h2>
+            <p>Piano interactiu amb so real, instruments, barreja de colors i grans artistes!</p>
+          </div>
+          <div class="subject-footer">
+            <span class="subject-progress" id="prog-music">0 encerts</span>
+            <span class="subject-play">Crear →</span>
+          </div>
+        </button>
+
+        <button type="button" class="subject-card theme-logic" data-subject="logic">
+          <div class="subject-icon" aria-hidden="true">🧠</div>
+          <div class="subject-body">
+            <h2>Lògica i Jocs</h2>
+            <p>Memory de cartes 3D, construeix la paraula, endevinalles i sèries de colors!</p>
+          </div>
+          <div class="subject-footer">
+            <span class="subject-progress" id="prog-logic">0 encerts</span>
+            <span class="subject-play">Jugar →</span>
+          </div>
+        </button>
+      </div>
+
+      <footer class="app-footer">
+        <span>Fet amb ❤️ per a Júlia · 2n de Primària · 8 mons i +40 jocs</span>
+        <a href="../" class="portal-back-link">← Tornar al Portal Docent</a>
+      </footer>
+    </section>
+
+    <!-- VISTA 2: SELECCIÓ DE SUBJOC DINS D'UNA ASSIGNATURA -->
+    <section id="view-modes" class="view" aria-labelledby="modes-title">
+      <div class="view-topbar">
+        <button type="button" class="back-btn" id="btn-modes-back">← Tots els mons</button>
+      </div>
+      <div class="modes-header" id="modes-header">
+        <span class="modes-icon" id="modes-icon" aria-hidden="true">🔢</span>
+        <div>
+          <h2 id="modes-title">Matemàtiques</h2>
+          <p id="modes-desc">Tria quin repte vols practicar ara:</p>
+        </div>
+      </div>
+
+      <div id="tables-picker" class="tables-picker hidden" aria-label="Triar taula de multiplicar">
+        <div class="tables-picker-title">🎯 Tria la taula que vols practicar:</div>
+        <div class="tables-chips" id="tables-chips"></div>
+      </div>
+
+      <div class="modes-grid" id="modes-grid"></div>
+    </section>
+
+    <!-- VISTA 3: ZONA DE JOC INTERACTIU -->
+    <section id="view-play" class="view" aria-live="polite">
+      <div class="play-topbar">
+        <button type="button" class="back-btn" id="btn-play-back">← Canviar joc</button>
+        <div class="round-progress-wrap">
+          <div class="round-progress-label">
+            <span id="play-mode-badge">Sumes</span>
+            <span id="round-counter">Pregunta 1 de 8</span>
+          </div>
+          <div class="round-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" id="round-progressbar">
+            <div class="round-progress-fill" id="round-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de temps per al mode Contrarellotge 60s -->
+      <div id="blitz-bar" class="blitz-bar hidden">
+        <span>⚡ Temps restant: <strong id="blitz-timer">60s</strong></span>
+        <span>🎯 Encerts: <strong id="blitz-score">0</strong></span>
+        <span>🏆 Rècord: <strong id="blitz-best">0</strong></span>
+      </div>
+
+      <!-- BOSS BATTLE HUD (Només als Castells del Mapa d'Aventura!) -->
+      <div id="boss-hud" class="boss-hud hidden" aria-live="polite">
+        <div class="boss-avatar" id="boss-avatar" aria-hidden="true">🐉</div>
+        <div class="boss-info">
+          <div class="boss-name" id="boss-name">Drac dels Nombres</div>
+          <div class="boss-hearts" id="boss-hearts">❤️❤️❤️❤️❤️</div>
+          <div class="boss-speech" id="boss-speech">Roooar! Resol els reptes per a véncer-me!</div>
+        </div>
+      </div>
+
+      <article class="question-card" id="question-card">
+        <div class="question-kicker" id="question-kicker">Calcula el resultat</div>
+        <div class="question-visual" id="question-visual"></div>
+        <h2 class="question-prompt" id="question-prompt"></h2>
+
+        <!-- Botó d'àudio -->
+        <div id="audio-row" class="audio-row hidden">
+          <button type="button" id="btn-speak" class="speak-btn">
+            <span aria-hidden="true">🔊</span>
+            <span id="speak-label">Escolta la paraula</span>
+          </button>
+          <button type="button" id="btn-speak-slow" class="diff-pill hidden">🐢 A poc a poc</button>
+        </div>
+
+        <!-- ESCENARI INTERACTIU ESPECIAL (Memory, Construeix Paraula, Piano, Rellotge mòbil) -->
+        <div id="interactive-stage" class="interactive-stage hidden"></div>
+
+        <!-- Opcions tipus botons grans -->
+        <div id="options-grid" class="options-grid"></div>
+
+        <!-- Entrada numèrica o de text (Dictat / Càlcul) -->
+        <form id="input-form" class="input-form hidden" autocomplete="off">
+          <input type="text" id="answer-input" class="answer-input" inputmode="numeric" placeholder="?" aria-label="Escriu la resposta">
+          <button type="submit" class="submit-btn">Comprovar ✓</button>
+        </form>
+
+        <!-- Teclat numèric tàctil -->
+        <div id="numpad" class="numpad hidden" aria-label="Teclat numèric">
+          <button type="button" class="num-key" data-num="1">1</button>
+          <button type="button" class="num-key" data-num="2">2</button>
+          <button type="button" class="num-key" data-num="3">3</button>
+          <button type="button" class="num-key" data-num="4">4</button>
+          <button type="button" class="num-key" data-num="5">5</button>
+          <button type="button" class="num-key" data-num="6">6</button>
+          <button type="button" class="num-key" data-num="7">7</button>
+          <button type="button" class="num-key" data-num="8">8</button>
+          <button type="button" class="num-key" data-num="9">9</button>
+          <button type="button" class="num-key num-key-del" data-num="del">⌫</button>
+          <button type="button" class="num-key" data-num="0">0</button>
+          <button type="button" class="num-key num-key-ok" data-num="ok">✓</button>
+        </div>
+
+        <!-- Pista opcional -->
+        <div class="hint-row">
+          <button type="button" id="btn-hint" class="hint-btn hidden">💡 Vull una pista</button>
+          <p id="hint-text" class="hint-text hidden"></p>
+        </div>
+
+        <!-- Feedback de la mascota -->
+        <div id="feedback-box" class="feedback-box hidden">
+          <span class="feedback-emoji" id="feedback-emoji" aria-hidden="true">🐞</span>
+          <div class="feedback-content">
+            <strong id="feedback-title">Molt bé!</strong>
+            <p id="feedback-detail"></p>
+          </div>
+          <button type="button" id="btn-next" class="next-btn">Següent →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- VISTA 4: PANTALLA DE RESUM DE RONDA -->
+    <section id="view-summary" class="view">
+      <div class="summary-card">
+        <div class="summary-trophy" id="summary-trophy" aria-hidden="true">🌟</div>
+        <h2 id="summary-title">Fantàstic, Júlia!</h2>
+        <p id="summary-subtitle">Has completat la ronda!</p>
+
+        <div class="summary-metrics">
+          <div class="summary-metric">
+            <span class="metric-value" id="sum-correct">8/8</span>
+            <span class="metric-label" id="sum-correct-label">Encerts</span>
+          </div>
+          <div class="summary-metric">
+            <span class="metric-value" id="sum-stars">+10 ⭐</span>
+            <span class="metric-label">Estreles guanyades</span>
+          </div>
+        </div>
+
+        <div id="summary-new-badge" class="new-badge-banner hidden">
+          <span aria-hidden="true">🏅</span>
+          <span id="summary-new-badge-text">Nova medalla desbloquejada!</span>
+        </div>
+
+        <div id="summary-pack-banner" class="new-badge-banner hidden" style="background:linear-gradient(135deg,#004d98,#a50044);color:#fff;cursor:pointer;">
+          <span aria-hidden="true">⚽🎁</span>
+          <span id="summary-pack-text">Has guanyat 1 Sobre de Cromos de Futbol!</span>
+          <button type="button" id="btn-summary-open-pack" class="diff-pill" style="background:#facc15;color:#1e293b;border-color:#fff;margin-left:6px">Obrir ara!</button>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" id="btn-play-again" class="primary-big-btn">🔄 Jugar altra ronda</button>
+          <button type="button" id="btn-summary-modes" class="secondary-big-btn">🎮 Triar altre joc</button>
+          <button type="button" id="btn-summary-home" class="ghost-big-btn">🏠 Inici</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 5: ÀLBUM DE CROMOS DE FUTBOL (FC BARCELONA & SELECCIÓ ESPANYOLA) -->
+    <section id="view-album" class="view" aria-labelledby="album-title">
+      <div class="album-hero">
+        <div>
+          <h1 id="album-title">⚽ Mega Àlbum Mundial: 100 Cromos amb Foto Real!</h1>
+          <p id="album-progress-text">0 / 100 cromos · Barça, Reial Madrid, LaLiga, La Roja, Top Pilota d'Or i Històrics!</p>
+        </div>
+        <div class="pack-zone">
+          <button type="button" id="btn-open-pack" class="btn-open-pack">
+            🎁 Sobre Normal (<span id="album-packs-count">0</span>)
+          </button>
+          <button type="button" id="btn-open-legend-pack" class="btn-open-legend">
+            👑 Sobre Llegenda (<span id="album-legend-packs-count">0</span>)
+          </button>
+          <button type="button" id="btn-buy-pack" class="btn-buy-pack">
+            ⭐ +1 Normal (15 ⭐)
+          </button>
+          <button type="button" id="btn-buy-legend-pack" class="btn-buy-pack" style="border-color:#fde047;color:#fde047">
+            👑 +1 Llegenda (30 ⭐)
+          </button>
+        </div>
+      </div>
+
+      <div class="album-filters" id="album-filters">
+        <button type="button" class="diff-pill active" data-filter="all">⚽ Tots (100)</button>
+        <button type="button" class="diff-pill" data-filter="barca">🔵🔴 Barça 26/27</button>
+        <button type="button" class="diff-pill" data-filter="madrid">⚪ Reial Madrid</button>
+        <button type="button" class="diff-pill" data-filter="espanya">🇪🇸 La Roja</button>
+        <button type="button" class="diff-pill" data-filter="laliga">🏆 LaLiga</button>
+        <button type="button" class="diff-pill" data-filter="world">🌍 Estrelles Mundials</button>
+        <button type="button" class="diff-pill" data-filter="historic">👑 Històrics Barça</button>
+        <button type="button" class="diff-pill" data-filter="llegenda">✨ Top Pilota d'Or</button>
+        <button type="button" class="diff-pill" data-filter="owned">✅ Els meus</button>
+      </div>
+
+      <div id="album-grid" class="album-grid"></div>
+    </section>
+
+    <!-- VISTA 6: BOTIGA DE PERSONALITZACIÓ I CASETA DE LA MASCOTA -->
+    <section id="view-shop" class="view" aria-labelledby="shop-title">
+      <div class="pet-house-card">
+        <div class="pet-stage">
+          <div class="pet-big-avatar" id="pet-house-avatar">🐞</div>
+          <div>
+            <h1 id="shop-title" style="margin:0 0 4px;font-family:'Fredoka',sans-serif;font-size:1.55rem">Caseta de la Mascota 🏡</h1>
+            <div id="pet-tier-title" style="font-weight:900;color:#be185d;font-size:1.05rem">Nivell 1 · Ou Curioset</div>
+            <p id="pet-tier-desc" style="margin:4px 0 8px;font-weight:700;color:#64748b">Dona-li llaminadures perquè cresca i evolucione!</p>
+            <div style="font-weight:800;font-size:0.88rem;color:#475569" id="pet-xp-label">Experiència: 0 / 3 🍓</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch">
+          <button type="button" id="btn-feed-pet" class="btn-open-pack" style="font-size:0.98rem;padding:10px 16px">🍓 Donar llaminadura (5 ⭐)</button>
+          <button type="button" id="btn-shop-choose-mascot" class="diff-pill">🦄 Canviar d'animalet</button>
+        </div>
+      </div>
+
+      <h2 class="shop-section-title">🎨 Temes de Color per a tota l'App</h2>
+      <div id="shop-themes-grid" class="shop-grid"></div>
+
+      <h2 class="shop-section-title">👑 Barrets i Complements per a la Mascota</h2>
+      <div id="shop-hats-grid" class="shop-grid"></div>
+
+      <h2 class="shop-section-title">🏷️ Títols d'Honor per al teu Perfil</h2>
+      <div id="shop-titles-grid" class="shop-grid"></div>
+
+      <h2 class="shop-section-title">🎉 Efecte de Confeti Especial en Guanyar!</h2>
+      <div id="shop-confetti-grid" class="shop-grid"></div>
+    </section>
+
+    <!-- VISTA 7: TAULA DE CLASSIFICACIÓ I PODI DE TOTS ELS JUGADORS -->
+    <section id="view-leaderboard" class="view" aria-labelledby="lb-title">
+      <div class="lb-hero">
+        <div>
+          <h1 id="lb-title">🏆 Classificació de Jugadors!</h1>
+          <p>Compara punts, estreles, nivells d'aventura, cromos de futbol i ratxes amb tota la família!</p>
+        </div>
+        <button type="button" id="btn-lb-add-player" class="btn-open-pack">➕ Afegir / Canviar jugador</button>
+      </div>
+
+      <div class="album-filters" id="lb-sort-filters">
+        <button type="button" class="diff-pill active" data-sort="points">🏆 Punts Totals</button>
+        <button type="button" class="diff-pill" data-sort="stars">⭐ Estreles</button>
+        <button type="button" class="diff-pill" data-sort="levels">🗺️ Nivells</button>
+        <button type="button" class="diff-pill" data-sort="cards">⚽ Cromos</button>
+        <button type="button" class="diff-pill" data-sort="streak">🔥 Millor Ratxa</button>
+        <button type="button" class="diff-pill" data-sort="blitz">⚡ Rècord 60s</button>
+      </div>
+
+      <div id="lb-podium" class="lb-podium"></div>
+
+      <div class="lb-table-card">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>Pos.</th>
+              <th>Jugador/a</th>
+              <th>🏆 Punts</th>
+              <th>⭐ Estreles</th>
+              <th>🗺️ Nivells</th>
+              <th>⚽ Cromos</th>
+              <th>🏅 Medalles</th>
+              <th>🔥 Ratxa</th>
+              <th>⚡ 60s</th>
+            </tr>
+          </thead>
+          <tbody id="lb-tbody"></tbody>
+        </table>
+      </div>
+      <p style="text-align:center;font-size:0.84rem;font-weight:700;color:#64748b;margin-top:12px">
+        💡 Punts Totals = Estreles (×10) + Nivells superats (×25) + Cromos diferents (×15) + Medalles (×30).
+      </p>
+    </section>
+  </main>
+
+  <!-- MODAL: MASCOTES DESBLOQUEJABLES -->
+  <dialog id="dialog-mascots" class="app-dialog" aria-labelledby="mascots-dialog-title">
+    <div class="dialog-header">
+      <h3 id="mascots-dialog-title">🦄 Les Mascotes de Júlia</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Tancar">✕</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-intro">Aconsegueix estreles jugant per a desbloquejar noves mascotes! No perds cap estrela en triar-les.</p>
+      <div id="mascots-list" class="badges-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: ÀLBUM DE MEDALLES -->
+  <dialog id="dialog-badges" class="app-dialog" aria-labelledby="badges-dialog-title">
+    <div class="dialog-header">
+      <h3 id="badges-dialog-title">🏆 Àlbum de Medalles de Júlia</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Tancar">✕</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-intro">Cada vegada que practiques i completes reptes, desbloqueges medalles noves!</p>
+      <div id="badges-list" class="badges-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: RACÓ DEL PAPÀ -->
+  <dialog id="dialog-parent" class="app-dialog" aria-labelledby="parent-dialog-title">
+    <div class="dialog-header">
+      <h3 id="parent-dialog-title">⚙️ Racó del Papà · Progrés de Júlia</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Tancar">✕</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-intro">Resum guardat en aquest navegador (sense enviar cap dada a internet).</p>
+      <div id="parent-stats-list" class="parent-stats-list"></div>
+      <div class="parent-tip">
+        <strong>💡 Consell per a personalitzar:</strong> Pots afegir les paraules del dictat de la setmana o preguntes del pròxim examen editant el fitxer <code>julia/data.js</code>.
+      </div>
+      <div class="parent-actions" style="flex-wrap:wrap;gap:8px">
+        <button type="button" id="btn-open-diploma" class="submit-btn" style="padding:8px 14px;font-size:0.92rem">🏅 Diploma Imprimible</button>
+        <button type="button" id="btn-export-backup" class="diff-pill">💾 Exportar Còpia</button>
+        <button type="button" id="btn-import-backup" class="diff-pill">📥 Importar Còpia</button>
+        <button type="button" id="btn-reset-progress" class="danger-btn">🗑️ Reiniciar aquest jugador</button>
+        <button type="button" class="primary-sm-btn" data-close-dialog>Tancar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: SELECTOR D'USUARIS I RÀNQUING FAMILIAR -->
+  <dialog id="dialog-profiles" class="app-dialog" aria-labelledby="profiles-dialog-title">
+    <div class="dialog-header">
+      <h3 id="profiles-dialog-title">👥 Qui juga hui?</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Tancar">✕</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-intro">Cada jugador té el seu propi Mapa d'Aventura, estreles, cromos de futbol, tema i mascotes guardats per separat!</p>
+      <div id="profiles-grid" class="profiles-grid"></div>
+
+      <div id="new-profile-form" class="new-profile-form hidden">
+        <strong style="font-family:'Fredoka',sans-serif;font-size:1.1rem">✨ Crear nou jugador</strong>
+        <input type="text" id="new-profile-name" maxlength="18" placeholder="Nom (ex: Júlia, Papà, Mamà, Marc...)">
+        <div style="font-weight:800;font-size:0.86rem;color:#475569">Tria avatar:</div>
+        <div id="new-profile-avatars" class="picker-row"></div>
+        <div style="font-weight:800;font-size:0.86rem;color:#475569">Tria color:</div>
+        <div id="new-profile-colors" class="picker-row"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button type="button" id="btn-cancel-profile" class="diff-pill">Cancel·lar</button>
+          <button type="button" id="btn-save-profile" class="submit-btn" style="padding:8px 16px">Crear i jugar!</button>
+        </div>
+      </div>
+
+      <div class="ranking-box">
+        <strong style="font-family:'Fredoka',sans-serif;font-size:1.05rem;color:#92400e">🏆 Podi Familiar (Estreles i Cromos)</strong>
+        <div id="family-ranking-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: OBRIR SOBRE SORPRESA DE FUTBOL -->
+  <dialog id="dialog-pack" class="app-dialog" aria-labelledby="pack-dialog-title">
+    <div class="dialog-header">
+      <h3 id="pack-dialog-title">⚽ Sobre Sorpresa: Barça &amp; La Roja!</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Tancar">✕</button>
+    </div>
+    <div class="dialog-body" style="text-align:center">
+      <div id="pack-closed-stage">
+        <p class="dialog-intro">Toca el sobre brillant per a rasgar-lo i descobrir 4 cromos de futbol!</p>
+        <button type="button" id="btn-rip-pack" class="pack-envelope">
+          <span style="font-size:3.4rem">⚽</span>
+          <span style="font-size:1.25rem;font-weight:700">SOBRE MÀGIC</span>
+          <span style="font-size:0.85rem;background:rgba(0,0,0,0.28);padding:4px 10px;border-radius:999px">Barça · La Roja</span>
+          <span style="font-size:0.85rem;margin-top:8px">👆 TOCA PER A OBRIR!</span>
+        </button>
+      </div>
+      <div id="pack-opened-stage" class="hidden">
+        <h4 id="pack-result-msg" style="font-family:'Fredoka',sans-serif;font-size:1.25rem;margin:0 0 8px;color:#004d98">Quins cromos més xulos!</h4>
+        <div id="pack-reveal-grid" class="pack-reveal-grid"></div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button type="button" id="btn-open-another-pack" class="btn-open-pack hidden">🎁 Obrir un altre sobre!</button>
+          <button type="button" class="primary-sm-btn" data-close-dialog>Guardar a l'Àlbum ✓</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: DETALL D'UN CROMO DE FUTBOL -->
+  <dialog id="dialog-card-detail" class="app-dialog" aria-labelledby="card-detail-title">
+    <div class="dialog-header">
+      <h3 id="card-detail-title">⚽ Fitxa del Cromo</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Tancar">✕</button>
+    </div>
+    <div class="dialog-body" id="card-detail-body" style="text-align:center"></div>
+  </dialog>
+
+  <!-- MODAL: RULETA MÀGICA DE PREMIS -->
+  <dialog id="dialog-wheel" class="app-dialog" aria-labelledby="wheel-dialog-title">
+    <div class="dialog-header">
+      <h3 id="wheel-dialog-title">🎰 Ruleta Màgica de Premis!</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Tancar">✕</button>
+    </div>
+    <div class="dialog-body" style="text-align:center">
+      <p class="dialog-intro" id="wheel-intro-text">Gira la ruleta i guanya estreles, sobres de futbol, llaminadures o un Sobre Daurat de Llegenda!</p>
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true">🔻</div>
+        <svg id="wheel-svg" class="wheel-svg" viewBox="0 0 260 260" role="img" aria-label="Ruleta de premis"></svg>
+      </div>
+      <div id="wheel-prize-msg" style="font-family:'Fredoka',sans-serif;font-size:1.25rem;font-weight:700;min-height:32px;color:#7c3aed;margin-bottom:10px"></div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <button type="button" id="btn-spin-wheel" class="btn-open-pack">🎰 GIRAR LA RULETA!</button>
+        <button type="button" class="diff-pill" data-close-dialog>Tancar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: DIPLOMA OFICIAL IMPRIMIBLE -->
+  <dialog id="dialog-diploma" class="app-dialog" aria-labelledby="diploma-dialog-title">
+    <div class="dialog-header no-print">
+      <h3 id="diploma-dialog-title">🏅 Diploma Oficial</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Tancar">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div id="diploma-sheet" class="diploma-sheet"></div>
+      <div class="no-print" style="display:flex;justify-content:center;gap:10px;margin-top:14px">
+        <button type="button" id="btn-print-diploma" class="submit-btn">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="diff-pill" data-close-dialog>Tancar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./data.js"></script>
+  <script src="./extra-questions.js"></script>
+  <script src="./mega-data.js"></script>
+  <script src="./extra-cards.js"></script>
+  <script src="./extra-questions-2.js"></script>
+  <script src="./mega.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

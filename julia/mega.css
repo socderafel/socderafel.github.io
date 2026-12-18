@@ -1,0 +1,1084 @@
+/* =========================================================
+   APP DE JÚLIA — ESTILS MEGA (Perfils, Temes, Cromos Futbol,
+   Sobres Sorpresa, Botiga, Mascota, Boss Battles, Pixel Art, Diploma)
+   ========================================================= */
+
+/* ---------------- TEMES DE COLOR DESBLOQUEJABLES ---------------- */
+body[data-theme="blaugrana"] {
+  background: radial-gradient(circle at 12% 10%, #dbeafe 0%, transparent 45%),
+              radial-gradient(circle at 88% 12%, #ffe4e6 0%, transparent 45%),
+              linear-gradient(180deg, #eff6ff 0%, #fff1f2 100%);
+}
+body[data-theme="blaugrana"] .app-header {
+  background: linear-gradient(90deg, rgba(0, 77, 152, 0.96), rgba(165, 0, 68, 0.96));
+  color: #fff;
+  border-bottom-color: #facc15;
+}
+body[data-theme="blaugrana"] .brand-title,
+body[data-theme="blaugrana"] .brand-sub { color: #fff; }
+body[data-theme="blaugrana"] .main-tab.active {
+  background: linear-gradient(135deg, #004d98, #a50044);
+}
+
+body[data-theme="laroja"] {
+  background: radial-gradient(circle at 10% 10%, #fee2e2 0%, transparent 45%),
+              radial-gradient(circle at 90% 15%, #fef08a 0%, transparent 45%),
+              linear-gradient(180deg, #fff5f5 0%, #fefce8 100%);
+}
+body[data-theme="laroja"] .app-header {
+  background: linear-gradient(90deg, rgba(198, 11, 30, 0.96), rgba(220, 38, 38, 0.96));
+  color: #fff;
+  border-bottom-color: #facc15;
+}
+body[data-theme="laroja"] .brand-title,
+body[data-theme="laroja"] .brand-sub { color: #fff; }
+body[data-theme="laroja"] .main-tab.active {
+  background: linear-gradient(135deg, #c60b1e, #eab308);
+}
+
+body[data-theme="unicorn"] {
+  background: radial-gradient(circle at 15% 15%, #fbcfe8 0%, transparent 48%),
+              radial-gradient(circle at 85% 20%, #e9d5ff 0%, transparent 48%),
+              linear-gradient(180deg, #fdf2f8 0%, #f3e8ff 100%);
+}
+body[data-theme="forest"] {
+  background: radial-gradient(circle at 15% 15%, #bbf7d0 0%, transparent 48%),
+              radial-gradient(circle at 85% 20%, #d9f99d 0%, transparent 48%),
+              linear-gradient(180deg, #ecfdf5 0%, #f7fee7 100%);
+}
+body[data-theme="galaxy"] {
+  background: radial-gradient(circle at 15% 15%, #c7d2fe 0%, transparent 45%),
+              radial-gradient(circle at 85% 20%, #ddd6fe 0%, transparent 45%),
+              linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
+}
+body[data-theme="ocean"] {
+  background: radial-gradient(circle at 15% 15%, #a5f3fc 0%, transparent 45%),
+              radial-gradient(circle at 85% 20%, #bfdbfe 0%, transparent 45%),
+              linear-gradient(180deg, #ecfeff 0%, #eff6ff 100%);
+}
+
+/* ---------------- BARRET DAMUNT DE LA MASCOTA ---------------- */
+.mascot-wear {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mascot-hat-overlay {
+  position: absolute;
+  top: -0.52em;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  font-size: 0.58em;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+
+/* ---------------- BOTÓ PERFIL AL HEADER ---------------- */
+.profile-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.profile-pill-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+.pack-badge-pill {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-left: 4px;
+  animation: pulseBadge 1.5s ease-in-out infinite;
+}
+@keyframes pulseBadge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+/* ---------------- PANTALLA SELECTOR D'USUARIS (NETFLIX / SWITCH) ---------------- */
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 14px;
+  margin: 14px 0 18px;
+}
+.profile-card {
+  border: 3px solid #e2e8f0;
+  border-radius: 22px;
+  background: #fff;
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  font-family: inherit;
+  position: relative;
+}
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+.profile-card.active-profile {
+  border-color: var(--p-color, #ec4899);
+  background: linear-gradient(180deg, #fff 0%, #fdf2f8 100%);
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.2);
+}
+.profile-avatar-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--p-color, #ec4899);
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+}
+.profile-name {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: #1e293b;
+}
+.profile-meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #64748b;
+}
+.profile-add-card {
+  border: 3px dashed #94a3b8;
+  background: #f8fafc;
+  color: #475569;
+  justify-content: center;
+}
+.profile-add-card:hover { border-color: #6366f1; color: #4f46e5; background: #eef2ff; }
+
+.new-profile-form {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 12px;
+  text-align: left;
+}
+.new-profile-form input[type="text"] {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  margin: 6px 0 12px;
+}
+.picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 12px;
+}
+.pick-chip {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.pick-chip.selected { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25); transform: scale(1.08); }
+.color-chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.color-chip.selected { outline: 3px solid #1e293b; transform: scale(1.12); }
+
+/* ---------------- RÀNQUING FAMILIAR ---------------- */
+.ranking-box {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px solid #fcd34d;
+  border-radius: 18px;
+  padding: 14px;
+  margin-top: 14px;
+  text-align: left;
+}
+.ranking-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  margin-top: 6px;
+  font-weight: 800;
+  font-size: 0.94rem;
+}
+
+/* ---------------- ÀLBUM DE CROMOS DE FUTBOL (BARÇA & LA ROJA) ---------------- */
+.album-hero {
+  background: linear-gradient(135deg, #004d98 0%, #a50044 55%, #c60b1e 100%);
+  color: #fff;
+  border-radius: 26px;
+  padding: 22px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 14px 32px rgba(0, 77, 152, 0.28);
+  margin-bottom: 20px;
+}
+.album-hero h1 {
+  margin: 0 0 6px;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+.album-hero p { margin: 0; opacity: 0.94; font-weight: 700; }
+
+.pack-zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.btn-open-pack {
+  background: linear-gradient(135deg, #facc15, #f97316);
+  color: #1e293b;
+  border: 3px solid #fff;
+  border-radius: 18px;
+  padding: 12px 20px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+  transition: transform 0.16s ease;
+}
+.btn-open-pack:hover:not(:disabled) { transform: scale(1.05) rotate(-1deg); }
+.btn-open-pack:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-buy-pack {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  padding: 10px 16px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-buy-pack:hover { background: rgba(255, 255, 255, 0.32); }
+
+.album-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  justify-content: center;
+}
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+/* CARTA / CROMO DE FUTBOL ESTIL COL·LECCIONABLE */
+.fcard {
+  position: relative;
+  border-radius: 20px;
+  padding: 12px;
+  color: #fff;
+  background: linear-gradient(145deg, var(--c1, #004d98) 0%, var(--c2, #a50044) 100%);
+  border: 4px solid #e2e8f0;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: inherit;
+}
+.fcard:hover { transform: translateY(-5px) scale(1.02); }
+.fcard.rarity-or { border-color: #facc15; box-shadow: 0 10px 24px rgba(250, 204, 21, 0.35); }
+.fcard.rarity-brillant {
+  border-color: #38bdf8;
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.45);
+}
+.fcard.rarity-llegenda {
+  border-color: #fde047;
+  box-shadow: 0 12px 30px rgba(234, 179, 8, 0.55);
+}
+.fcard.rarity-brillant::after,
+.fcard.rarity-llegenda::after {
+  content: "";
+  position: absolute;
+  inset: -60% -60%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.38) 50%, transparent 60%);
+  transform: translateX(-80%);
+  animation: foilShine 3.4s infinite ease-in-out;
+  pointer-events: none;
+}
+@keyframes foilShine {
+  0% { transform: translateX(-80%); }
+  55%, 100% { transform: translateX(80%); }
+}
+
+.fcard.locked-card {
+  background: repeating-linear-gradient(45deg, #e2e8f0, #e2e8f0 10px, #f1f5f9 10px, #f1f5f9 20px);
+  color: #64748b;
+  border-color: #cbd5e1;
+  box-shadow: none;
+  cursor: default;
+}
+.fcard.locked-card:hover { transform: none; }
+
+.fcard-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 900;
+  font-size: 0.85rem;
+}
+.fcard-rating {
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 10px;
+  padding: 2px 7px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+}
+.fcard-rarity-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  letter-spacing: 0.04em;
+}
+.fcard-photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 14px;
+  margin: 7px 0 6px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(15, 23, 42, 0.25);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.28);
+}
+.fcard-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+.fcard-dorsal-tag {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  background: rgba(15, 23, 42, 0.84);
+  color: #fde047;
+  border: 2px solid #fde047;
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.fcard-pos-tag {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 1px 6px;
+  font-size: 0.65rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.fcard-locked-sil {
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 14px;
+  margin: 7px 0 6px;
+  background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%);
+  border: 3px dashed #64748b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #475569;
+}
+.fcard-emoji { font-size: 1.9rem; line-height: 1; }
+.fcard-dorsal {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.fcard-name {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-top: 2px;
+  line-height: 1.15;
+}
+.fcard-team {
+  font-size: 0.72rem;
+  font-weight: 800;
+  opacity: 0.92;
+  margin-bottom: 6px;
+}
+.fcard-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  padding: 5px 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.fcard-count-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: #facc15;
+  color: #1e293b;
+  font-weight: 900;
+  font-size: 0.74rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* ANIMACIÓ D'OBRIR SOBRE SORPRESA */
+.pack-envelope {
+  width: 200px;
+  height: 260px;
+  margin: 14px auto;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #004d98 0%, #a50044 50%, #facc15 100%);
+  border: 5px solid #fde047;
+  box-shadow: 0 18px 36px rgba(0, 77, 152, 0.38);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  cursor: pointer;
+  animation: packFloat 1.6s ease-in-out infinite;
+  font-family: "Fredoka", sans-serif;
+}
+.pack-envelope.ripping { animation: packShake 0.45s ease-in-out; }
+@keyframes packFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+@keyframes packShake {
+  0%, 100% { transform: scale(1) rotate(0); }
+  25% { transform: scale(1.1) rotate(-10deg); }
+  50% { transform: scale(1.15) rotate(10deg); }
+  75% { transform: scale(1.08) rotate(-8deg); }
+}
+.pack-reveal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.pack-card-status {
+  margin-top: 6px;
+  font-weight: 900;
+  font-size: 0.85rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.pack-card-status.is-new { background: #22c55e; color: #fff; }
+.pack-card-status.is-dup { background: #f59e0b; color: #fff; }
+
+/* ---------------- BOTIGA I CASETA DE LA MASCOTA ---------------- */
+.pet-house-card {
+  background: linear-gradient(135deg, #fef9c3 0%, #fce7f3 100%);
+  border: 3px solid #f472b6;
+  border-radius: 26px;
+  padding: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.pet-stage {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.pet-big-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #fff;
+  border: 5px solid #f472b6;
+  display: grid;
+  place-items: center;
+  font-size: 4rem;
+  box-shadow: 0 10px 24px rgba(236, 72, 153, 0.25);
+  animation: petBob 2.2s ease-in-out infinite;
+}
+@keyframes petBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.shop-section-title {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.3rem;
+  margin: 18px 0 10px;
+  color: #1e293b;
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+.shop-item-card {
+  background: #fff;
+  border: 3px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+  font-family: inherit;
+}
+.shop-item-card:hover { transform: translateY(-3px); border-color: #ec4899; }
+.shop-item-card.equipped { border-color: #22c55e; background: #f0fdf4; }
+.theme-swatch {
+  width: 68px;
+  height: 44px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+}
+.shop-price-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  background: #fef3c7;
+  color: #b45309;
+}
+.shop-item-card.equipped .shop-price-pill { background: #22c55e; color: #fff; }
+.shop-item-card.owned:not(.equipped) .shop-price-pill { background: #e0e7ff; color: #3730a3; }
+
+/* ---------------- BOSS BATTLE HUD (CASTELLS DEL MAPA) ---------------- */
+.boss-hud {
+  background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 3px solid #facc15;
+  box-shadow: 0 10px 24px rgba(76, 29, 149, 0.3);
+}
+.boss-avatar {
+  font-size: 3rem;
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.boss-avatar.hit { animation: bossHit 0.45s ease; }
+@keyframes bossHit {
+  0%, 100% { transform: translateX(0) scale(1); }
+  25% { transform: translateX(-10px) scale(0.9); filter: brightness(2); }
+  50% { transform: translateX(10px) scale(1.1); }
+  75% { transform: translateX(-6px); }
+}
+.boss-info { flex: 1; text-align: left; }
+.boss-name { font-family: "Fredoka", sans-serif; font-size: 1.15rem; font-weight: 700; color: #fde047; }
+.boss-hearts { font-size: 1.25rem; letter-spacing: 3px; margin: 2px 0; }
+.boss-speech { font-size: 0.88rem; opacity: 0.92; font-weight: 700; }
+
+/* ---------------- PIXEL ART PER OPERACIONS ---------------- */
+.pixel-art-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.pixel-canvas {
+  display: grid;
+  grid-template-columns: repeat(6, 40px);
+  grid-template-rows: repeat(6, 40px);
+  gap: 3px;
+  background: #cbd5e1;
+  padding: 6px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+.pixel-cell {
+  border-radius: 6px;
+  background: #e2e8f0;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #94a3b8;
+  transition: background 0.35s ease, transform 0.25s ease;
+}
+.pixel-cell.revealed {
+  color: transparent;
+  transform: scale(1.04);
+}
+.pixel-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* ---------------- PIZZA SVG FRACCIONS ---------------- */
+.pizza-svg {
+  width: 190px;
+  height: 190px;
+  filter: drop-shadow(0 8px 16px rgba(234, 88, 12, 0.22));
+}
+
+/* ---------------- DIPLOMA OFICIAL IMPRIMIBLE ---------------- */
+.diploma-sheet {
+  background: radial-gradient(circle at top, #fffbeb 0%, #ffffff 70%);
+  border: 10px double #eab308;
+  border-radius: 20px;
+  padding: 26px 24px;
+  text-align: center;
+  color: #1e293b;
+  position: relative;
+}
+.diploma-crown { font-size: 3.4rem; }
+.diploma-title {
+  font-family: "Fredoka", sans-serif;
+  font-size: 2rem;
+  color: #b45309;
+  margin: 6px 0;
+}
+.diploma-recipient {
+  font-family: "Fredoka", sans-serif;
+  font-size: 2.2rem;
+  color: #be185d;
+  margin: 10px 0;
+  text-decoration: underline wavy #f472b6;
+}
+.diploma-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+.diploma-stat {
+  background: #fef9c3;
+  border: 2px solid #fde047;
+  border-radius: 14px;
+  padding: 10px 6px;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.diploma-badges-row {
+  font-size: 1.6rem;
+  letter-spacing: 6px;
+  margin: 10px 0;
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #dialog-diploma, #dialog-diploma * { visibility: visible; }
+  #dialog-diploma {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    border: none;
+    margin: 0;
+    padding: 20px;
+    box-shadow: none;
+  }
+  .no-print { display: none !important; }
+}
+
+/* ---------------- CROMOS HISTÒRICS DEL BARÇA (NEGRE I OR!) ---------------- */
+.fcard.rarity-historic {
+  background: linear-gradient(145deg, #18181b 0%, #3f3f46 48%, #854d0e 100%);
+  border-color: #facc15;
+  box-shadow: 0 12px 32px rgba(202, 138, 4, 0.55);
+}
+.fcard.rarity-historic::after {
+  content: "";
+  position: absolute;
+  inset: -60% -60%;
+  background: linear-gradient(115deg, transparent 38%, rgba(254, 240, 138, 0.45) 50%, transparent 62%);
+  transform: translateX(-80%);
+  animation: foilShine 2.9s infinite ease-in-out;
+  pointer-events: none;
+}
+.fcard.rarity-historic .fcard-rating {
+  background: linear-gradient(135deg, #facc15, #ca8a04);
+  color: #18181b;
+  border-color: #fef08a;
+}
+
+.pack-envelope.legend-pack {
+  background: linear-gradient(145deg, #18181b 0%, #854d0e 52%, #facc15 100%);
+  border-color: #fef08a;
+  box-shadow: 0 18px 38px rgba(202, 138, 4, 0.55);
+}
+.btn-open-legend {
+  background: linear-gradient(135deg, #18181b, #854d0e);
+  color: #fde047;
+  border: 3px solid #fde047;
+  border-radius: 18px;
+  padding: 11px 18px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.16s ease;
+}
+.btn-open-legend:hover:not(:disabled) { transform: scale(1.05) rotate(1deg); }
+.btn-open-legend:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ---------------- RULETA MÀGICA DE PREMIS ---------------- */
+.wheel-stage {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 12px auto 16px;
+}
+.wheel-pointer {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.1rem;
+  z-index: 4;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+.wheel-svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24);
+  transition: transform 3.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wheel-btn-pill {
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+  transition: transform 0.15s ease;
+}
+.wheel-btn-pill:hover { transform: scale(1.05); }
+.title-badge-chip {
+  display: inline-block;
+  background: linear-gradient(135deg, #fef08a, #fde047);
+  color: #713f12;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* ---------------- TAULA DE CLASSIFICACIÓ I PODI FAMILIAR ---------------- */
+.lb-hero {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #be185d 100%);
+  color: #fff;
+  border-radius: 26px;
+  padding: 22px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 14px 32px rgba(234, 88, 12, 0.28);
+  margin-bottom: 20px;
+}
+.lb-hero h1 { margin: 0 0 4px; font-family: "Fredoka", sans-serif; font-size: clamp(1.45rem, 3vw, 2rem); }
+.lb-hero p { margin: 0; font-weight: 700; opacity: 0.94; }
+
+.lb-podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  margin: 10px auto 24px;
+  max-width: 680px;
+}
+.podium-slot {
+  flex: 1;
+  max-width: 210px;
+  background: #fff;
+  border: 3px solid #e2e8f0;
+  border-radius: 22px 22px 14px 14px;
+  padding: 16px 10px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+.podium-slot.rank-1 {
+  order: 2;
+  min-height: 215px;
+  border-color: #facc15;
+  background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%);
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(234, 179, 8, 0.32);
+}
+.podium-slot.rank-2 {
+  order: 1;
+  min-height: 185px;
+  border-color: #94a3b8;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+}
+.podium-slot.rank-3 {
+  order: 3;
+  min-height: 168px;
+  border-color: #fb923c;
+  background: linear-gradient(180deg, #fff7ed 0%, #fed7aa 100%);
+}
+.podium-medal { font-size: 1.9rem; line-height: 1; }
+.podium-avatar { font-size: 2.7rem; line-height: 1.1; margin: 2px 0; }
+.podium-name { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.12rem; color: #1e293b; }
+.podium-pts {
+  margin-top: auto;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fde047;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.lb-table-card {
+  background: #fff;
+  border: 3px solid #e2e8f0;
+  border-radius: 22px;
+  overflow-x: auto;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.lb-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  text-align: left;
+  padding: 13px 14px;
+  border-bottom: 2px solid #e2e8f0;
+  white-space: nowrap;
+}
+.lb-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  font-weight: 800;
+  color: #1e293b;
+  vertical-align: middle;
+}
+.lb-table tr:last-child td { border-bottom: none; }
+.lb-table tr.lb-row-me {
+  background: linear-gradient(90deg, #fdf2f8 0%, #fef9c3 100%);
+}
+.lb-player-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lb-avatar-dot {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--p-color, #ec4899);
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+.lb-me-tag {
+  background: #ec4899;
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+  font-weight: 900;
+}
+.lb-pts-pill {
+  display: inline-block;
+  background: #fef3c7;
+  color: #b45309;
+  border: 2px solid #fde047;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+}
+@media (max-width: 600px) {
+  .lb-podium { gap: 8px; }
+  .podium-slot { padding: 12px 6px; }
+  .podium-avatar { font-size: 2.1rem; }
+}
+
+/* ---------------- CAMINET CONTINU TIPO SERP (SUPER MARIO WORLD!) ---------------- */
+.snake-world {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 4px solid #cbd5e1;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+  background: #f8fafc;
+}
+.snake-road-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.snake-biome {
+  position: relative;
+  padding: 22px 26px 28px;
+  background: var(--k-bg, #f8fafc);
+  border-bottom: 3px dashed rgba(15, 23, 42, 0.08);
+}
+.snake-biome:last-child { border-bottom: none; padding-bottom: 36px; }
+.snake-biome-banner {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid var(--k-border, #cbd5e1);
+  border-radius: 999px;
+  padding: 5px 14px;
+  margin-bottom: 18px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #1e293b;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+.snake-biome.is-reversed .snake-biome-head { text-align: right; }
+.snake-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  gap: 14px;
+  padding: 12px 16px 6px;
+}
+.snake-biome.is-reversed .snake-row {
+  flex-direction: row-reverse;
+}
+.snake-node-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+  text-align: center;
+}
+.snake-node-wrap .map-node {
+  position: relative;
+  z-index: 3;
+}
+.snake-node-num {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1e293b;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+}
+.training-notice-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
+  border: 2px solid #818cf8;
+  color: #312e81;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+@media (max-width: 640px) {
+  .snake-biome { padding: 16px 10px 22px; }
+  .snake-row { padding: 10px 2px 4px; gap: 6px; }
+  .snake-node-wrap { width: 102px; }
+}

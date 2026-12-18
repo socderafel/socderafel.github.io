@@ -32,6 +32,9 @@ is_landing: true
       <a href="#biblioteca" class="btn-hero-secondary">
         <span>📚 Catàleg de Cicles Formatius</span>
       </a>
+      <a href="./julia/" class="btn-hero-secondary" style="border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.12);">
+        <span>🐞 App de Júlia</span>
+      </a>
     </div>
 
     <!-- Stats Ribbon -->
@@ -546,6 +549,7 @@ is_landing: true
         <div class="footer-col-title">Mòduls & Eines</div>
         <ul class="footer-links">
           <li><a href="./eines/" style="font-weight:700; color:#3b82f6 !important;">🛠️ Caixa d'Eines Web</a></li>
+          <li><a href="./julia/" style="font-weight:700; color:#e11d48 !important;">🐞 App de Júlia (2n Primària)</a></li>
           <li><a href="/biblioteca-cicles/01_FP_Basica/1fpb-ciencies-aplicades/">Ciències Aplicades 1</a></li>
           <li><a href="./programacio/">Programació en Java</a></li>
           <li><a href="./projecte-intermodular/">Projecte Intermodular</a></li>
