@@ -23,6 +23,7 @@ window.JULIA_DATA = {
         { id: "geometry", emoji: "🔺", title: "Geometria i Mesures", desc: "Figures geomètriques dibuixades, cm/m, kg i litres!" },
         { id: "problems", emoji: "🧩", title: "Problemes curts", desc: "Llig amb atenció i resol 12 tipus de problemes!" },
         { id: "pizza_fractions", emoji: "🍕", title: "Pizzes i Fraccions!", desc: "Meitat (1/2), terç (1/3) i quart (1/4) amb pizzes dibuixades!" },
+        { id: "sort_math", emoji: "🧲", title: "Arrossega i Classifica!", desc: "Classifica parells/imparells, mesures, 2D/3D i operacions!" },
         { id: "pixel_art", emoji: "🎨", title: "Pixel Art per Càlculs!", desc: "Resol operacions i descobreix un dibuix secret píxel a píxel!" },
         { id: "blitz", emoji: "⚡", title: "Contrarellotge 60 segons!", desc: "Quantes operacions encertes en 1 minut? Bat el teu rècord!" }
       ]
@@ -40,7 +41,8 @@ window.JULIA_DATA = {
         { id: "euros", emoji: "💶", title: "Compta els euros", desc: "Suma les monedes i bitllets que hi ha a la safata." },
         { id: "shop", emoji: "🛍️", title: "La botigueta de Júlia", desc: "Quants diners costen dues cosetes juntes?" },
         { id: "change", emoji: "💰", title: "Torna el canvi!", desc: "Pagues amb un bitllet o moneda: quant et sobra?" },
-        { id: "calendar", emoji: "📅", title: "Calendari: Dies i Mesos", desc: "Dies de la setmana, mesos de l'any i estacions." }
+        { id: "calendar", emoji: "📅", title: "Calendari: Dies i Mesos", desc: "Dies de la setmana, mesos de l'any i estacions." },
+        { id: "sort_clock", emoji: "🧲", title: "Arrossega: Temps i Euros!", desc: "Classifica dies/mesos, estacions i bitllets/monedes!" }
       ]
     },
     valencia: {
@@ -58,7 +60,8 @@ window.JULIA_DATA = {
         { id: "val_grammar", emoji: "🧩", title: "Frases, Articles i Paraules", desc: "Completa frases amb el/la/l', noms, verbs i adjectius." },
         { id: "val_reading", emoji: "📚", title: "Mini-històries", desc: "12 històries curtetes amb preguntes de comprensió." },
         { id: "mini_stories", emoji: "🌟", title: "Contes Curts de Júlia", desc: "Llig micro-contes (futbol, espai, animals) i respon!" },
-        { id: "dictation_speech", emoji: "🗣️", title: "Dictat Parlat amb Veu!", desc: "Escolta la paraula parlada (o en càmera lenta 🐢) i escriu-la!" }
+        { id: "dictation_speech", emoji: "🗣️", title: "Dictat Parlat amb Veu!", desc: "Escolta la paraula parlada (o en càmera lenta 🐢) i escriu-la!" },
+        { id: "sort_valencia", emoji: "🧲", title: "Arrossega i Classifica!", desc: "Arrossega paraules per síl·labes, b/v, articles o tipus!" }
       ]
     },
     castella: {
@@ -73,7 +76,8 @@ window.JULIA_DATA = {
         { id: "cas_grammar", emoji: "🏷️", title: "Nombres, adjetivos y verbos", desc: "¿Es una cosa, cómo es o una acción? ¡Y tiempos verbales!" },
         { id: "cas_words", emoji: "🔁", title: "Sinónimos, antónimos y familias", desc: "Encuentra palabras contrarias, parecidas o de la misma familia." },
         { id: "cas_syllables", emoji: "👏", title: "Sílabas y palabras compuestas", desc: "Cuenta sílabas y descubre palabras compuestas." },
-        { id: "cas_reading", emoji: "📖", title: "Lectura comprensiva", desc: "14 mini-cuentos para leer y acertar la respuesta." }
+        { id: "cas_reading", emoji: "📖", title: "Lectura comprensiva", desc: "14 mini-cuentos para leer y acertar la respuesta." },
+        { id: "sort_castella", emoji: "🧲", title: "¡Arrastra y Clasifica!", desc: "Clasifica nombres/verbos/adjetivos, MP/MB y tiempos verbales!" }
       ]
     },
     english: {
@@ -89,7 +93,8 @@ window.JULIA_DATA = {
         { id: "eng_school", emoji: "🎒", title: "School, Family & Body", desc: "26 paraules del cole, família i parts del cos." },
         { id: "eng_clothes", emoji: "👕", title: "Clothes, House & Toys", desc: "Roba, habitacions de casa i joguets amb àudio!" },
         { id: "eng_days", emoji: "🌤️", title: "Numbers, Days & Weather", desc: "Nombres fins al 20, dies de la setmana i l'oratge." },
-        { id: "eng_sentences", emoji: "💬", title: "Easy Sentences", desc: "24 frases senzilles en anglés per a completar i escoltar!" }
+        { id: "eng_sentences", emoji: "💬", title: "Easy Sentences", desc: "24 frases senzilles en anglés per a completar i escoltar!" },
+        { id: "sort_english", emoji: "🧲", title: "Drag & Sort in English!", desc: "Arrossega paraules en anglés al seu grup!" }
       ]
     },
     medi: {
@@ -105,7 +110,8 @@ window.JULIA_DATA = {
         { id: "medi_body", emoji: "🧠", title: "El Cos, els 5 Sentits i Salut", desc: "Sentits, ossos, músculs, òrgans i hàbits saludables." },
         { id: "medi_recycle", emoji: "♻️", title: "Reciclatge i Paisatges", desc: "Contenidors, paisatges de costa/muntanya i seguretat viària." },
         { id: "medi_space", emoji: "🪐", title: "La Terra, el Sol i l'Espai", desc: "El dia i la nit, els planetes, la Lluna i punts cardinals." },
-        { id: "medi_town", emoji: "🏘️", title: "Pobles, Ciutats, Oficis i Transports", desc: "Oficis, serveis del poble, transports i la nostra terra!" }
+        { id: "medi_town", emoji: "🏘️", title: "Pobles, Ciutats, Oficis i Transports", desc: "Oficis, serveis del poble, transports i la nostra terra!" },
+        { id: "sort_medi", emoji: "🧲", title: "Arrossega: Animals i Natura!", desc: "Classifica mamífers/aus/peixos, reciclatge i estats de l'aigua!" }
       ]
     },
     music: {
@@ -118,7 +124,8 @@ window.JULIA_DATA = {
       modes: [
         { id: "music_piano", emoji: "🎹", title: "Piano Interactiu i Notes", desc: "Toca melodies i endevina les notes DO-RE-MI-FA-SOL-LA-SI!" },
         { id: "music_instruments", emoji: "🎺", title: "Instruments i Famílies", desc: "És de corda, de vent o de percussió?" },
-        { id: "music_art", emoji: "🎨", title: "Barreja de Colors i Art", desc: "Colors primaris, secundaris, freds/càlids i pintors!" }
+        { id: "music_art", emoji: "🎨", title: "Barreja de Colors i Art", desc: "Colors primaris, secundaris, freds/càlids i pintors!" },
+        { id: "sort_music", emoji: "🧲", title: "Arrossega: Instruments i Colors!", desc: "Classifica corda/vent/percussió i colors càlids/freds!" }
       ]
     },
     logic: {
@@ -135,7 +142,8 @@ window.JULIA_DATA = {
         { id: "word_scramble", emoji: "🔤", title: "Construeix la Paraula!", desc: "Ordena les lletres per a formar la paraula correcta." },
         { id: "logic_riddles", emoji: "🕵️‍♀️", title: "Endevinalles Divertides", desc: "20 endevinalles en valencià per a pensar i riure!" },
         { id: "logic_patterns", emoji: "🧩", title: "Patrons i Sèries Lògiques", desc: "Descobreix quin dibuix continua la seqüència!" },
-        { id: "pixel_art", emoji: "🎨", title: "Pixel Art Secret!", desc: "Pinta dibuixos secrets resolent càlculs!" }
+        { id: "pixel_art", emoji: "🎨", title: "Pixel Art Secret!", desc: "Pinta dibuixos secrets resolent càlculs!" },
+        { id: "sort_logic", emoji: "🧲", title: "Arrossega i Classifica!", desc: "Classifica transports (terra/mar/aire) i éssers vius/inerts!" }
       ]
     }
   },
@@ -974,9 +982,9 @@ window.JULIA_DATA = {
       bg: "linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%)",
       border: "#4ade80",
       levels: [
-        { id: 1, icon: "🌟", title: "1-1 Camí Mesclat", subject: "math", mode: "sums", qCount: 6, castle: false, mix: ["sums", "val_orto", "eng_animals", "sums", "medi_animals", "analog"] },
-        { id: 2, icon: "➕", title: "1-2 Pissarra i Síl·labes", subject: "math", mode: "sums", qCount: 6, castle: false, mix: ["sums", "val_syllables", "cas_orto", "subs", "eng_food", "logic_patterns"] },
-        { id: 3, icon: "🐉", title: "Castell del Drac Mix", subject: "math", mode: "tables", qCount: 5, castle: true, mix: ["tables", "val_words", "euros", "medi_plants", "tables"], reward: "🎁 +5 ⭐ · 👑 Llegenda · 🎰 Ruleta!" }
+        { id: 1, icon: "🌟", title: "1-1 Camí Mesclat", subject: "math", mode: "sums", qCount: 6, castle: false, mix: ["sums", "val_orto", "sort_medi", "eng_animals", "analog", "subs"] },
+        { id: 2, icon: "➕", title: "1-2 Pissarra i Classifica", subject: "math", mode: "sums", qCount: 6, castle: false, mix: ["subs", "val_syllables", "sort_math", "cas_orto", "eng_food", "logic_patterns"] },
+        { id: 3, icon: "🐉", title: "Castell del Drac Mix", subject: "math", mode: "tables", qCount: 5, castle: true, mix: ["tables", "sort_valencia", "euros", "medi_plants", "subs"], reward: "🎁 +5 ⭐ · 👑 Llegenda · 🎰 Ruleta!" }
       ]
     },
     {
@@ -987,9 +995,9 @@ window.JULIA_DATA = {
       bg: "linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)",
       border: "#fbbf24",
       levels: [
-        { id: 4, icon: "🕒", title: "2-1 Platja Variada", subject: "clock", mode: "analog", qCount: 6, castle: false, mix: ["analog", "subs", "eng_school", "music_art", "val_grammar", "euros"] },
+        { id: 4, icon: "🕒", title: "2-1 Platja Variada", subject: "clock", mode: "analog", qCount: 6, castle: false, mix: ["analog", "subs", "sort_clock", "music_art", "val_grammar", "euros"] },
         { id: 5, icon: "🕹️", title: "2-2 Posa tu l'Hora!", subject: "clock", mode: "setclock", qCount: 5, castle: false },
-        { id: 6, icon: "🐙", title: "Castell del Pop Mix", subject: "clock", mode: "euros", qCount: 5, castle: true, mix: ["euros", "sums", "cas_grammar", "medi_body", "shop"], reward: "🎁 +5 ⭐ · 👑 Llegenda · 🎰 Ruleta!" }
+        { id: 6, icon: "🐙", title: "Castell del Pop Mix", subject: "clock", mode: "euros", qCount: 5, castle: true, mix: ["euros", "sums", "sort_castella", "medi_body", "shop"], reward: "🎁 +5 ⭐ · 👑 Llegenda · 🎰 Ruleta!" }
       ]
     },
     {
@@ -1013,9 +1021,9 @@ window.JULIA_DATA = {
       bg: "linear-gradient(135deg, #eff6ff 0%, #fce7f3 100%)",
       border: "#60a5fa",
       levels: [
-        { id: 10, icon: "🎨", title: "4-1 Núvols de Colors i Mates", subject: "music", mode: "music_art", qCount: 6, castle: false, mix: ["music_art", "eng_sentences", "geometry", "val_words", "problems", "calendar"] },
+        { id: 10, icon: "🎨", title: "4-1 Núvols de Colors i Mates", subject: "music", mode: "music_art", qCount: 6, castle: false, mix: ["music_art", "sort_english", "geometry", "val_words", "problems", "sort_music"] },
         { id: 11, icon: "🔤", title: "4-2 Paraules Estelars", subject: "logic", mode: "word_scramble", qCount: 5, castle: false },
-        { id: 12, icon: "🦁", title: "Castell del Lleó Mix", subject: "music", mode: "music_instruments", qCount: 5, castle: true, mix: ["music_instruments", "tables", "eng_days", "val_orto", "medi_space"], reward: "🎁 +5 ⭐ · 👑 Llegenda · 🎰 Ruleta!" }
+        { id: 12, icon: "🦁", title: "Castell del Lleó Mix", subject: "music", mode: "music_instruments", qCount: 5, castle: true, mix: ["music_instruments", "tables", "sort_logic", "val_orto", "medi_space"], reward: "🎁 +5 ⭐ · 👑 Llegenda · 🎰 Ruleta!" }
       ]
     },
     {

@@ -578,6 +578,7 @@
     if (modeId === "pizza_fractions") return window.JULIA_MEGA.buildPizzaQuestions(count, shuffle);
     if (modeId === "dictation_speech") return window.JULIA_MEGA.buildDictationQuestions(count, shuffle);
     if (modeId === "mini_stories") return window.JULIA_MEGA.buildMiniStoriesQuestions(count, shuffle);
+    if (modeId.startsWith("sort_")) return window.JULIA_SORT.buildSortQuestions(modeId, count, shuffle);
     const genMap = {
       sums: genMathSums, subs: genMathSubs, tables: genMathTables, friends: genMathFriends,
       cdu: genMathCDU, doubles: genMathDoubles, compare: genMathCompare, problems: genMathProblem,
@@ -1074,7 +1075,8 @@
       "val_orto", "val_syllables", "val_words", "mini_stories",
       "cas_orto", "cas_words", "eng_animals", "eng_food", "eng_sentences",
       "medi_animals", "medi_space", "medi_body", "music_instruments", "music_art",
-      "logic_riddles", "logic_patterns"
+      "logic_riddles", "logic_patterns",
+      "sort_medi", "sort_math", "sort_valencia", "sort_castella", "sort_english", "sort_clock", "sort_music", "sort_logic"
     ]).slice(0, 6);
     currentMode = { id: "super_mix", title: "🎲 Super Mix Aleatori (Totes les matèries!)", emoji: "🎲" };
     qIndex = 0; roundCorrect = 0; roundStars = 0; newlyUnlockedInRound = [];
@@ -1105,14 +1107,15 @@
     const stage = document.getElementById("interactive-stage");
     stage.classList.remove("hidden");
 
+    const isSub = q.op === "−";
     const colsCls = cols === 1 ? "cols-1" : cols === 2 ? "cols-2" : cols === 4 ? "cols-4" : "";
     let gridHtml = `<div class="vmath-grid ${colsCls}">`;
     // Fila 1: Capçaleres (UM · C · D · U)
     gridHtml += `<div></div>`;
     hdrLabels.forEach((h) => { gridHtml += `<span class="vmath-col-hdr ${h.cls}">${h.t}</span>`; });
 
-    // Fila 2: Caselles clicables de "LA QUE ME N'EMPORTE" (+1) quan hi ha 2+ columnes
-    if (cols > 1) {
+    // A LES SUMES (+): "Porte" (+1) va a la part de DALT!
+    if (!isSub && cols > 1) {
       gridHtml += `<div style="font-size:0.78rem;font-weight:800;color:#ea580c">Porte</div>`;
       for (let i = 0; i < cols; i++) {
         if (i < cols - 1) {
@@ -1123,28 +1126,46 @@
       }
     }
 
-    // Fila 3: Primer nombre (a)
+    // Primer nombre (a)
     gridHtml += `<div></div>`;
     dA.forEach((ch) => { gridHtml += `<div class="vmath-digit">${ch === " " ? "" : ch}</div>`; });
 
-    // Fila 4: Signe (+ o −) + Segon nombre (b)
+    // Signe (+ o −) + Segon nombre (b)
     gridHtml += `<div class="vmath-op">${q.op}</div>`;
-    dB.forEach((ch) => { gridHtml += `<div class="vmath-digit">${ch === " " ? "" : ch}</div>`; });
+    dB.forEach((ch, idx) => {
+      gridHtml += `<div class="vmath-digit" data-bcol="${idx}" data-orig="${ch}">${ch === " " ? "" : ch}</div>`;
+    });
 
-    // Fila 5: Línia d'igualtat
+    // A LES RESTES (−): "Porte" (+1) va a la part de BAIX i en clicar se suma al número de baix!
+    if (isSub && cols > 1) {
+      gridHtml += `<div style="font-size:0.78rem;font-weight:800;color:#ea580c">Porte</div>`;
+      for (let i = 0; i < cols; i++) {
+        if (i < cols - 1) {
+          gridHtml += `<button type="button" class="carry-btn sub-carry" data-carry="${i}" title="Prem si te n'emportes 1: se sumarà al número de baix!">+1</button>`;
+        } else {
+          gridHtml += `<div></div>`;
+        }
+      }
+    }
+
+    // Línia d'igualtat
     gridHtml += `<div class="vmath-line"></div>`;
 
-    // Fila 6: Caselles de resposta (U, D, C)
+    // Caselles de resposta (U, D, C, UM)
     gridHtml += `<div></div>`;
     for (let i = 0; i < cols; i++) {
       gridHtml += `<button type="button" class="vmath-box" data-box="${i}" aria-label="Xifra columna ${i + 1}"></button>`;
     }
     gridHtml += `</div>`;
 
+    const legendMsg = isSub
+      ? `👆 Comença per les <strong>U</strong> (dreta)! Toca <strong>+1</strong> a baix i se sumarà sol al número!`
+      : `👆 Comença per les <strong>U</strong> (dreta)! Toca <strong>+1</strong> a dalt quan te n'emportes!`;
+
     stage.innerHTML = `
       <div class="notebook-board">
         ${gridHtml}
-        <div class="vmath-legend">👆 Comença per les <strong>U</strong> (dreta)! Toca <strong>+1</strong> quan te n'emportes!</div>
+        <div class="vmath-legend">${legendMsg}</div>
       </div>
       <div style="margin-bottom:10px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
         <button type="button" class="diff-pill" id="btn-toggle-dots">🟡 Comptador de boletes (ajuda)</button>
@@ -1156,12 +1177,29 @@
       </div>
     `;
 
-    // Toggle dels botons "+1" (la que me n'emporte)
+    // Toggle dels botons "+1" (a les restes suma automàticament +1 al dígit de baix!)
     stage.querySelectorAll(".carry-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (answeredCurrent) return;
-        btn.classList.toggle("active");
-        sfxPop(2);
+        const active = btn.classList.toggle("active");
+        if (isSub) {
+          const colIdx = btn.dataset.carry;
+          const bCell = stage.querySelector(`.vmath-digit[data-bcol="${colIdx}"]`);
+          if (bCell) {
+            const orig = bCell.dataset.orig;
+            const baseVal = orig === " " ? 0 : Number(orig);
+            if (active) {
+              bCell.classList.add("borrowed-plus");
+              bCell.innerHTML = `${baseVal + 1}<span class="vmath-orig-badge">${baseVal}+1</span>`;
+            } else {
+              bCell.classList.remove("borrowed-plus");
+              bCell.textContent = orig === " " ? "" : orig;
+            }
+          }
+          sfxPop(active ? 5 : 1);
+        } else {
+          sfxPop(2);
+        }
       });
     });
 
@@ -1681,6 +1719,14 @@
 
     if (q.inputMode === "vertical") { renderVerticalMathBoard(q); return; }
     if (q.inputMode === "mult_visual") { renderMultiplicationVisual(q); return; }
+    if (q.inputMode === "sort") {
+      window.JULIA_SORT.renderSortBoard(q, {
+        sfxPop,
+        sfxWrong,
+        onComplete: (ok) => handleAnswer(ok ? "__SORT_OK__" : "__SORT_KO__")
+      });
+      return;
+    }
 
     const optGrid = document.getElementById("options-grid");
     const inputForm = document.getElementById("input-form");
@@ -1749,7 +1795,9 @@
       fb.classList.add("ko");
       document.getElementById("feedback-emoji").textContent = "💡";
       document.getElementById("feedback-title").textContent = pick(ENCOURAGE);
-      document.getElementById("feedback-detail").textContent = q.exp ? `Resposta: ${q.ans} · ${q.exp}` : `La resposta correcta era: ${q.ans}`;
+      document.getElementById("feedback-detail").textContent = q.inputMode === "sort"
+        ? (q.exp || "Mira com anava cada grup!")
+        : (q.exp ? `Resposta: ${q.ans} · ${q.exp}` : `La resposta correcta era: ${q.ans}`);
     }
 
     const nextBtn = document.getElementById("btn-next");

@@ -378,7 +378,7 @@
         id: "k9", title: "Regne 9: El Jardí dels Unicorns", icon: "🦄",
         bg: "linear-gradient(135deg, #fdf2f8 0%, #fae8ff 100%)", border: "#e879f9",
         levels: [
-          { id: 25, icon: "🌈", title: "9-1 Prat de Colors", subject: "math", mode: "sums", qCount: 6, castle: false, mix: ["sums", "val_orto", "eng_animals", "pizza_fractions", "medi_plants", "music_art"] },
+          { id: 25, icon: "🌈", title: "9-1 Prat de Colors", subject: "math", mode: "sums", qCount: 6, castle: false, mix: ["sums", "val_orto", "sort_medi", "pizza_fractions", "eng_animals", "music_art"] },
           { id: 26, icon: "➖", title: "9-2 Pont de Restes", subject: "math", mode: "subs", qCount: 6, castle: false, mix: ["subs", "cas_orto", "analog", "val_words", "eng_food", "logic_patterns"] },
           { id: 27, icon: "🦄", title: "Castell de l'Unicorn", subject: "math", mode: "tables", qCount: 5, castle: true, mix: ["tables", "mini_stories", "euros", "medi_animals", "val_grammar"], reward: "👗 Regal + 👑 Llegenda + 🎰!" }
         ]
@@ -405,7 +405,7 @@
         id: "k12", title: "Regne 12: El Parc de la Música", icon: "🎸",
         bg: "linear-gradient(135deg, #fff1f2 0%, #ede9fe 100%)", border: "#fb7185",
         levels: [
-          { id: 34, icon: "🎵", title: "12-1 Escala de Notes", subject: "music", mode: "music_instruments", qCount: 6, castle: false, mix: ["music_instruments", "subs", "mini_stories", "eng_days", "compare", "val_words"] },
+          { id: 34, icon: "🎵", title: "12-1 Escala de Notes", subject: "music", mode: "music_instruments", qCount: 6, castle: false, mix: ["music_instruments", "subs", "sort_music", "eng_days", "compare", "val_words"] },
           { id: 35, icon: "🗣️", title: "12-2 Dictat Musical", subject: "valencia", mode: "dictation_speech", qCount: 5, castle: false },
           { id: 36, icon: "🦊", title: "Castell de la Guineu DJ", subject: "music", mode: "music_art", qCount: 5, castle: true, mix: ["music_art", "tables", "cas_reading", "euros", "medi_town"], reward: "👗 Regal + 👑 Llegenda + 🎰!" }
         ]
@@ -432,7 +432,7 @@
         id: "k15", title: "Regne 15: La Ciutat dels Robots", icon: "🤖",
         bg: "linear-gradient(135deg, #f1f5f9 0%, #ddd6fe 100%)", border: "#8b5cf6",
         levels: [
-          { id: 43, icon: "⚡", title: "15-1 Circuits Màgics", subject: "math", mode: "friends", qCount: 6, castle: false, mix: ["friends", "sums", "eng_school", "val_words", "geometry", "medi_recycle"] },
+          { id: 43, icon: "⚡", title: "15-1 Circuits Màgics", subject: "math", mode: "friends", qCount: 6, castle: false, mix: ["friends", "sums", "sort_math", "val_words", "geometry", "sort_logic"] },
           { id: 44, icon: "🔤", title: "15-2 Codi Secret", subject: "logic", mode: "word_scramble", qCount: 5, castle: false },
           { id: 45, icon: "🤖", title: "Castell del Mega Robot", subject: "math", mode: "subs", qCount: 5, castle: true, mix: ["subs", "tables", "eng_sentences", "cas_orto", "euros"], reward: "👗 Regal + 👑 Llegenda + 🎰!" }
         ]
@@ -468,7 +468,7 @@
         id: "k19", title: "Regne 19: La Copa del Món", icon: "🏆",
         bg: "linear-gradient(135deg, #fef9c3 0%, #fee2e2 100%)", border: "#eab308",
         levels: [
-          { id: 55, icon: "⚽", title: "19-1 Quarts de Final", subject: "math", mode: "sums", qCount: 6, castle: false, mix: ["sums", "tables", "val_orto", "eng_animals", "euros", "medi_body"] },
+          { id: 55, icon: "⚽", title: "19-1 Quarts de Final", subject: "math", mode: "sums", qCount: 6, castle: false, mix: ["sums", "tables", "sort_valencia", "sort_english", "euros", "medi_body"] },
           { id: 56, icon: "🥇", title: "19-2 Semifinal Mundial", subject: "math", mode: "subs", qCount: 6, castle: false, mix: ["subs", "pizza_fractions", "cas_grammar", "mini_stories", "analog", "music_art"] },
           { id: 57, icon: "🦁", title: "Castell del Campió", subject: "math", mode: "tables", qCount: 5, castle: true, mix: ["tables", "sums", "eng_sentences", "logic_riddles", "change"], reward: "👗 Regal + 👑 Llegenda + 🎰!" }
         ]

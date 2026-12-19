@@ -1211,3 +1211,137 @@ body[data-theme="ocean"] {
   color: #fff;
   border-color: transparent;
 }
+
+/* ---------------- RESTES PORTANT-NE: +1 A BAIX QUE SUMA AL NÚMERO ---------------- */
+.vmath-digit {
+  position: relative;
+  transition: transform 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.vmath-digit.borrowed-plus {
+  color: #ea580c;
+  background: #ffedd5;
+  border-radius: 12px;
+  padding: 0 8px;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px #fb923c;
+}
+.vmath-orig-badge {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  font-size: 0.66rem;
+  font-weight: 900;
+  background: #ea580c;
+  color: #fff;
+  padding: 1px 5px;
+  border-radius: 999px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.carry-btn.sub-carry {
+  border-color: #fb923c;
+  color: #ea580c;
+  background: #fff7ed;
+}
+.carry-btn.sub-carry.active {
+  background: #ea580c;
+  color: #fff;
+  border-color: #c2410c;
+  transform: scale(1.08);
+}
+
+/* ---------------- ACTIVITATS D'ARROSSEGAR I CLASSIFICAR (DRAG & DROP + TAP) ---------------- */
+.sort-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+.sort-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  min-height: 62px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 18px;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+}
+.sort-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  border: 2.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.sort-chip:hover { transform: translateY(-2px); border-color: #6366f1; }
+.sort-chip:active { cursor: grabbing; }
+.sort-chip.selected {
+  border-color: #ec4899;
+  background: #fdf2f8;
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.25);
+  transform: scale(1.06);
+}
+.sort-chip.dragging { opacity: 0.45; transform: scale(0.95); }
+.sort-chip.is-right { background: #dcfce7; border-color: #22c55e; color: #166534; }
+.sort-chip.is-wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+.sort-buckets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+.sort-bucket {
+  background: var(--b-bg, #eff6ff);
+  border: 3px solid var(--b-border, #60a5fa);
+  border-radius: 20px;
+  padding: 12px 10px;
+  min-height: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+}
+.sort-bucket.drag-over {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.35);
+  background: #eef2ff;
+}
+.sort-bucket-title {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #1e293b;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.sort-bucket-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 54px;
+}
+.sort-help-tip {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #64748b;
+}
