@@ -18,7 +18,7 @@
     cards: {},        // { cardId: count }
     theme: "default",
     ownedThemes: ["default"],
-    hairColor: "chestnut",
+    hairColor: "bright_blonde",
     outfit: "pink_tee",
     ownedOutfits: ["pink_tee"],
     headwear: "none",
@@ -70,7 +70,8 @@
     if (typeof merged.packs !== "number" || Number.isNaN(merged.packs)) merged.packs = 3;
     if (typeof merged.legendPacks !== "number" || Number.isNaN(merged.legendPacks)) merged.legendPacks = 1;
     if (typeof merged.spins !== "number" || Number.isNaN(merged.spins)) merged.spins = 1;
-    if (!merged.hairColor) merged.hairColor = "chestnut";
+    const validHair = new Set((window.JULIA_MEGA_DATA.hairColors || []).map((h) => h.id));
+    if (!merged.hairColor || !validHair.has(merged.hairColor)) merged.hairColor = "bright_blonde";
     if (!merged.outfit) merged.outfit = "pink_tee";
     if (!merged.headwear) merged.headwear = "none";
     if (!merged.glasses) merged.glasses = "none";

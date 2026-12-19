@@ -367,10 +367,10 @@ window.JULIA_MEGA_DATA = {
 
   /* ---------------- VESTIDOR DE JÚLIA: TONS DE CABELL RULL, VESTITS I COMPLEMENTS ---------------- */
   hairColors: [
-    { id: "chestnut", name: "Castany", main: "#7c4a27", dark: "#5b3216", hi: "#a86b3d" },
-    { id: "lightbrown", name: "Castany clar", main: "#a46c3b", dark: "#7a4d24", hi: "#ca945e" },
-    { id: "blonde", name: "Ros daurat", main: "#d99f3c", dark: "#b07b20", hi: "#f3c769" },
-    { id: "dark", name: "Morenet", main: "#3b2417", dark: "#24140b", hi: "#5e3c28" }
+    { id: "bright_blonde", name: "Ros total", main: "#f5d76e", dark: "#d4a62a", hi: "#fff6bd" },
+    { id: "platinum_blonde", name: "Ros claríssim", main: "#fae79c", dark: "#dfbe59", hi: "#fffbe0" },
+    { id: "blonde", name: "Ros daurat", main: "#e5b646", dark: "#b8861e", hi: "#fbe08b" },
+    { id: "lightbrown", name: "Castany clar", main: "#b57c45", dark: "#865526", hi: "#d9a56d" }
   ],
 
   outfits: [
