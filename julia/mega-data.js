@@ -365,25 +365,54 @@ window.JULIA_MEGA_DATA = {
     { id: "ocean", name: "Fons Marí", icon: "🐬", price: 25, preview: "linear-gradient(135deg, #06b6d4, #3b82f6)" }
   ],
 
-  /* ---------------- BOTIGA: BARRETS I COMPLEMENTS PER A LA MASCOTA ---------------- */
-  hats: [
-    { id: "none", name: "Sense barret", emoji: "", icon: "✨", price: 0 },
-    { id: "bow", name: "Llaç Màgic", emoji: "🎀", icon: "🎀", price: 10 },
-    { id: "ball", name: "Campió Futbol", emoji: "⚽", icon: "⚽", price: 12 },
-    { id: "glasses", name: "Ulleres Guais", emoji: "🕶️", icon: "🕶️", price: 15 },
-    { id: "headphones", name: "Auriculars DJ", emoji: "🎧", icon: "🎧", price: 18 },
-    { id: "grad", name: "Birret Savi", emoji: "🎓", icon: "🎓", price: 20 },
-    { id: "wizard", name: "Barret Màgic", emoji: "🧙", icon: "🧙", price: 25 },
-    { id: "crown", name: "Corona Reial", emoji: "👑", icon: "👑", price: 35 }
+  /* ---------------- VESTIDOR DE JÚLIA: TONS DE CABELL RULL, VESTITS I COMPLEMENTS ---------------- */
+  hairColors: [
+    { id: "chestnut", name: "Castany", main: "#7c4a27", dark: "#5b3216", hi: "#a86b3d" },
+    { id: "lightbrown", name: "Castany clar", main: "#a46c3b", dark: "#7a4d24", hi: "#ca945e" },
+    { id: "blonde", name: "Ros daurat", main: "#d99f3c", dark: "#b07b20", hi: "#f3c769" },
+    { id: "dark", name: "Morenet", main: "#3b2417", dark: "#24140b", hi: "#5e3c28" }
   ],
 
-  /* ---------------- EVOLUCIÓ DE LA MASCOTA ---------------- */
-  petTiers: [
-    { level: 1, minXp: 0, title: "Nivell 1 · Ou Curioset", aura: "🥚", desc: "Dona-li estreles o llaminadures perquè cresca!" },
-    { level: 2, minXp: 3, title: "Nivell 2 · Aprenent Juganer", aura: "🌱", desc: "Ja ha eixit de l'ou i li encanta estudiar!" },
-    { level: 3, minXp: 7, title: "Nivell 3 · Estrella del Cole", aura: "⭐", desc: "Brilla moltíssim quan encertes preguntes!" },
-    { level: 4, minXp: 12, title: "Nivell 4 · Super Mascota", aura: "🔥", desc: "Té superpoders de càlcul i lectura!" },
-    { level: 5, minXp: 18, title: "Nivell 5 · Llegenda Galàctica", aura: "👑", desc: "El nivell màxim! Sou un equip imparable!" }
+  outfits: [
+    { id: "pink_tee", name: "Camiseta Rosa", icon: "👚", price: 0, desc: "Còmoda i alegre per a començar!" },
+    { id: "barca_kit", name: "Equipació Barça", icon: "🔵🔴", price: 12, desc: "Camiseta blaugrana del #10!" },
+    { id: "spain_kit", name: "Equipació La Roja", icon: "🇪🇸", price: 12, desc: "Camiseta roja i groga de campiona!" },
+    { id: "princess_dress", name: "Vestit Princesa", icon: "👗", price: 18, desc: "Vestit rosa brillant amb cors!" },
+    { id: "unicorn_hoodie", name: "Dessuadora Unicorn", icon: "🦄", price: 16, desc: "Pastel màgic amb arc de Sant Martí!" },
+    { id: "explorer_overalls", name: "Peto Exploradora", icon: "🌿", price: 14, desc: "Peto vaquer per a recórrer el mapa!" },
+    { id: "space_suit", name: "Vestit Astronauta", icon: "🚀", price: 22, desc: "Preparada per a viatjar a les estreles!" },
+    { id: "pop_star", name: "Vestit Estrella Pop", icon: "🌟", price: 25, desc: "Estil brillant de súper estrella!" }
+  ],
+
+  headwear: [
+    { id: "none", name: "Cabell solt", icon: "✨", price: 0 },
+    { id: "pink_bow", name: "Llaç Rosa", icon: "🎀", price: 8 },
+    { id: "flower_crown", name: "Diadema Flors", icon: "🌸", price: 12 },
+    { id: "barca_cap", name: "Gorra Blaugrana", icon: "🧢", price: 14 },
+    { id: "unicorn_band", name: "Diadema Unicorn", icon: "🦄", price: 16 },
+    { id: "headphones", name: "Auriculars DJ", icon: "🎧", price: 16 },
+    { id: "wizard_hat", name: "Barret Màgic", icon: "🧙‍♀️", price: 20 },
+    { id: "gold_crown", name: "Corona Reial", icon: "👑", price: 28 }
+  ],
+
+  glasses: [
+    { id: "none", name: "Sense ulleres", icon: "👀", price: 0 },
+    { id: "heart_glasses", name: "Ulleres de Cor", icon: "💖", price: 10 },
+    { id: "star_shades", name: "Ulleres Estrela", icon: "🕶️", price: 14 },
+    { id: "smart_glasses", name: "Ulleres Sàvia", icon: "🤓", price: 12 },
+    { id: "cheek_stars", name: "Estrelletes Cara", icon: "✨", price: 10 },
+    { id: "hair_butterfly", name: "Papallona Màgica", icon: "🦋", price: 15 }
+  ],
+
+  props: [
+    { id: "none", name: "Mans lliures", icon: "👋", price: 0 },
+    { id: "ball", name: "Pilota de Futbol", icon: "⚽", price: 10 },
+    { id: "wand", name: "Vareta Màgica", icon: "🪄", price: 14 },
+    { id: "ladybug", name: "Marieta Amiga", icon: "🐞", price: 12 },
+    { id: "mini_unicorn", name: "Mini Unicorn", icon: "🦄", price: 18 },
+    { id: "guitar", name: "Guitarra Pop", icon: "🎸", price: 16 },
+    { id: "trophy", name: "Copa Campiona", icon: "🏆", price: 24 },
+    { id: "book", name: "Llibre Màgic", icon: "📚", price: 12 }
   ],
 
   /* ---------------- 8 JEFES FINALS DELS CASTELLS (BOSS BATTLES!) ---------------- */
@@ -693,13 +722,9 @@ window.JULIA_MEGA_DATA = {
   wheelPrizes: [
     { id: "stars10", label: "+10 ⭐", short: "+10 ⭐", color: "#f59e0b", type: "stars", amount: 10 },
     { id: "pack1", label: "+1 Sobre ⚽", short: "1 Sobre", color: "#2563eb", type: "packs", amount: 1 },
-    { id: "pet2", label: "+2 🍓 Mascota", short: "+2 🍓", color: "#ec4899", type: "petXp", amount: 2 },
+    { id: "wardrobe", label: "👗 Regal de Vestidor!", short: "👗 Regal!", color: "#ec4899", type: "wardrobe", amount: 1 },
     { id: "stars20", label: "+20 ⭐!", short: "+20 ⭐", color: "#10b981", type: "stars", amount: 20 },
     { id: "pack2", label: "+2 Sobres ⚽!", short: "2 Sobres", color: "#a50044", type: "packs", amount: 2 },
     { id: "legend1", label: "👑 Sobre Llegenda!", short: "👑 Llegenda", color: "#18181b", type: "legendPacks", amount: 1 }
-  ],
-
-  /* ---------------- AVATARS I COLORS PER A NOUS USUARIS ---------------- */
-  profileAvatars: ["🐞", "⚽", "🦄", "🐱", "🦁", "🦋", "🐉", "🦊", "🐼", "🐬", "🚀", "👑"],
-  profileColors: ["#ec4899", "#2563eb", "#16a34a", "#f59e0b", "#7c3aed", "#dc2626", "#0891b2"]
+  ]
 };

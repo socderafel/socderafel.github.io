@@ -557,7 +557,6 @@
     home: document.getElementById("view-home"),
     album: document.getElementById("view-album"),
     shop: document.getElementById("view-shop"),
-    leaderboard: document.getElementById("view-leaderboard"),
     modes: document.getElementById("view-modes"),
     play: document.getElementById("view-play"),
     summary: document.getElementById("view-summary")
@@ -572,10 +571,10 @@
     if (name !== "play") { stopBlitzTimer(); activeVMath = null; window.JULIA_MEGA.hideBoss(); }
     Object.entries(views).forEach(([k, el]) => el.classList.toggle("active", k === name));
 
-    const showTabs = ["adventure", "home", "album", "shop", "leaderboard"].includes(name);
+    const showTabs = ["adventure", "home", "album", "shop"].includes(name);
     document.getElementById("main-tabs").classList.toggle("hidden", !showTabs);
     if (showTabs) {
-      ["adventure", "home", "album", "shop", "leaderboard"].forEach((t) => {
+      ["adventure", "home", "album", "shop"].forEach((t) => {
         const el = document.getElementById(`tab-${t}`);
         if (el) el.classList.toggle("active", name === t);
       });
@@ -583,7 +582,6 @@
     if (name === "adventure") renderAdventureMap();
     if (name === "album") window.JULIA_MEGA.renderAlbumView(state);
     if (name === "shop") window.JULIA_MEGA.renderShopView(state);
-    if (name === "leaderboard") window.JULIA_MEGA.renderLeaderboardView();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -629,11 +627,7 @@
     svg.id = "snake-road-svg";
     world.appendChild(svg);
 
-    const hatObj = (window.JULIA_MEGA_DATA.hats || []).find((h) => h.id === state.hat);
-    const hatEmoji = hatObj ? hatObj.emoji : "";
-    const avatarHtml = hatEmoji
-      ? `<span class="mascot-wear">${state.mascot}<span class="mascot-hat-overlay">${hatEmoji}</span></span>`
-      : state.mascot;
+    const avatarHtml = window.JULIA_MEGA.renderJuliaAvatarSVG(state, "julia-svg-avatar julia-svg-map");
 
     window.JULIA_DATA.adventureKingdoms.forEach((kingdom, kIdx) => {
       const kStars = kingdom.levels.reduce((acc, lv) => acc + (state.adventureStars[lv.id] || 0), 0);
@@ -815,11 +809,6 @@
   }
 
   function updateHeaderUI() {
-    document.getElementById("header-mascot").textContent = state.mascot;
-    document.getElementById("hero-mascot").textContent = state.mascot;
-    document.getElementById("adv-mascot").textContent = state.mascot;
-    document.getElementById("btn-mascot-icon").textContent = state.mascot;
-
     document.getElementById("stat-stars").textContent = state.stars;
     document.getElementById("stat-streak").textContent = state.streak;
     document.getElementById("stat-badges-count").textContent = state.unlockedBadges.length;
@@ -1365,7 +1354,7 @@
       roundStars += earned; recordHit(earned); sfxCorrect();
       if (item.lang === "English") speakText(item.word, "en-GB");
       fb.classList.add("ok");
-      document.getElementById("feedback-emoji").textContent = state.mascot;
+      document.getElementById("feedback-emoji").innerHTML = window.JULIA_MEGA.renderJuliaAvatarSVG(state, "julia-svg-avatar julia-svg-sm");
       document.getElementById("feedback-title").textContent = rewardable ? `${pick(CHEERS)} (+${earned} ⭐)` : `${pick(CHEERS)} (Entrenament 🏋️)`;
       document.getElementById("feedback-detail").textContent = `Has format perfectament «${target}»!`;
     } else {
@@ -1505,7 +1494,7 @@
       if (ok) {
         roundCorrect++; const earned = rewardable ? (state.streak >= 3 ? 2 : 1) : 0; roundStars += earned; recordHit(earned); sfxCorrect();
         fb.classList.add("ok");
-        document.getElementById("feedback-emoji").textContent = state.mascot;
+        document.getElementById("feedback-emoji").innerHTML = window.JULIA_MEGA.renderJuliaAvatarSVG(state, "julia-svg-avatar julia-svg-sm");
         document.getElementById("feedback-title").textContent = rewardable ? `${pick(CHEERS)} (+${earned} ⭐)` : `${pick(CHEERS)} (Entrenament 🏋️)`;
         document.getElementById("feedback-detail").textContent = `Exacte! Has posat ${formatTimeText(target.h, target.m)}!`;
       } else {
@@ -1668,7 +1657,7 @@
       sfxCorrect();
       if (q.speakText) speakText(q.speakText, q.speakLang || "en-GB");
       fb.classList.add("ok");
-      document.getElementById("feedback-emoji").textContent = state.mascot;
+      document.getElementById("feedback-emoji").innerHTML = window.JULIA_MEGA.renderJuliaAvatarSVG(state, "julia-svg-avatar julia-svg-sm");
       document.getElementById("feedback-title").textContent = rewardable ? `${pick(CHEERS)} (+${earned} ⭐)` : `${pick(CHEERS)} (Entrenament 🏋️)`;
       document.getElementById("feedback-detail").textContent = q.exp || "";
     } else {
@@ -1723,7 +1712,8 @@
           spinsEarned += isFinal ? 2 : 1;
           state.stars += bonus;
           roundStars += bonus;
-          advUnlockMsg = `🏰 Jefe vençut! +${bonus} ⭐, +${legendPacksEarned} Sobre Llegenda 👑, +${spinsEarned} Tirada Ruleta 🎰 i nou regne!`;
+          const giftMsg = window.JULIA_MEGA.unlockRandomWardrobeGift(state);
+          advUnlockMsg = `🏰 Jefe vençut! +${bonus} ⭐, ${giftMsg} +${legendPacksEarned} Sobre Llegenda 👑 i +${spinsEarned} Tirada Ruleta 🎰!`;
         } else if (firstClear) {
           advUnlockMsg = `🗺️ Nivell superat (${"⭐".repeat(levelStars)})! S'ha obert la següent casella del caminet!`;
         } else {
@@ -1745,13 +1735,12 @@
       updateHeaderUI();
     }
 
-    const activeProf = window.JULIA_MEGA.getActiveProfile();
-    const playerName = activeProf ? activeProf.name : "Júlia";
+    const playerName = "Júlia";
 
     document.getElementById("sum-correct").textContent = customScore || `${roundCorrect}/${total}`;
     document.getElementById("sum-stars").textContent = rewardable ? `+${roundStars} ⭐` : "🏋️ Entrenament";
 
-    const trainingHint = "Bona pràctica! Recorda que les ⭐, ⚽ Sobres i 🎰 Premis es guanyen al Mapa d'Aventura!";
+    const trainingHint = "Bona pràctica! Recorda que les ⭐, 👗 Complements, ⚽ Cromos i 🎰 Premis es guanyen al Mapa d'Aventura!";
     if (ratio >= 0.85) {
       document.getElementById("summary-trophy").textContent = activeAdventureLevel?.castle ? "👑" : "🏆";
       document.getElementById("summary-title").textContent = `Increïble, ${playerName}!`;
@@ -1763,7 +1752,7 @@
       document.getElementById("summary-subtitle").textContent = rewardable ? (advUnlockMsg || customSubtitle || "Cada dia ho fas millor!") : trainingHint;
       sfxFanfare(); launchConfetti(rewardable ? 50 : 25);
     } else {
-      document.getElementById("summary-trophy").textContent = state.mascot;
+      document.getElementById("summary-trophy").textContent = "💖";
       document.getElementById("summary-title").textContent = "Bona pràctica!";
       document.getElementById("summary-subtitle").textContent = rewardable ? (advUnlockMsg || customSubtitle || "Equivocar-se ajuda el cervell a créixer. Ho provem altra vegada?") : trainingHint;
     }
@@ -1796,29 +1785,6 @@
   }
 
   // ---------------- DIÀLEGS ----------------
-  function openMascotsDialog() {
-    const list = document.getElementById("mascots-list");
-    list.innerHTML = "";
-    window.JULIA_DATA.mascots.forEach((m) => {
-      const unlocked = state.stars >= m.starsReq;
-      const selected = state.mascot === m.emoji;
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "badge-card" + (unlocked ? " unlocked selectable" : "") + (selected ? " selected" : "");
-      card.disabled = !unlocked;
-      card.innerHTML = `<div class="badge-card-icon">${m.emoji}</div><div class="badge-card-name">${m.name}</div><div class="badge-card-req">${selected ? "✅ Activa!" : unlocked ? "Clica per a triar" : `🔒 ${m.starsReq} ⭐`}</div>`;
-      if (unlocked) {
-        card.addEventListener("click", () => {
-          state.mascot = m.emoji; saveState(); updateHeaderUI();
-          if (views.adventure.classList.contains("active")) renderAdventureMap();
-          sfxCorrect(); openMascotsDialog();
-        });
-      }
-      list.appendChild(card);
-    });
-    document.getElementById("dialog-mascots").showModal();
-  }
-
   function openBadgesDialog() {
     const list = document.getElementById("badges-list");
     list.innerHTML = "";
@@ -1838,10 +1804,12 @@
     const totalCards = window.JULIA_MEGA_DATA.footballCards.length;
     const validIds = new Set(window.JULIA_MEGA_DATA.footballCards.map((c) => c.id));
     const cardsCount = Object.keys(state.cards || {}).filter((id) => validIds.has(id)).length;
+    const { owned: wOwned, total: wTotal } = window.JULIA_MEGA.countWardrobeUnlocked(state);
     const list = document.getElementById("parent-stats-list");
     list.innerHTML = `
       <div class="parent-stat-row"><span>🗺️ Nivells d'Aventura superats</span><span>${doneLevels} / ${totalLevels}</span></div>
-      <div class="parent-stat-row"><span>⚽ Cromos Barça &amp; La Roja 26/27</span><span>${cardsCount} / ${totalCards} (Sobres: ${state.packs || 0})</span></div>
+      <div class="parent-stat-row"><span>👗 Vestits i Complements</span><span>${wOwned} / ${wTotal}</span></div>
+      <div class="parent-stat-row"><span>⚽ Cromos de Futbol</span><span>${cardsCount} / ${totalCards} (Sobres: ${state.packs || 0})</span></div>
       <div class="parent-stat-row"><span>⭐ Estreles totals</span><span>${state.stars}</span></div>
       <div class="parent-stat-row"><span>🔥 Millor ratxa seguida</span><span>${state.bestStreak}</span></div>
       <div class="parent-stat-row"><span>⚡ Rècord Contrarellotge 60s</span><span>${state.blitzBest || 0} encerts</span></div>
@@ -1861,7 +1829,6 @@
   document.getElementById("tab-home").addEventListener("click", () => { activeAdventureLevel = null; showView("home"); });
   document.getElementById("tab-album").addEventListener("click", () => { activeAdventureLevel = null; showView("album"); });
   document.getElementById("tab-shop").addEventListener("click", () => { activeAdventureLevel = null; showView("shop"); });
-  document.getElementById("tab-leaderboard").addEventListener("click", () => { activeAdventureLevel = null; showView("leaderboard"); });
   document.getElementById("btn-home-logo").addEventListener("click", () => { activeAdventureLevel = null; showView("adventure"); });
   document.getElementById("btn-modes-back").addEventListener("click", () => showView("home"));
   document.getElementById("btn-play-back").addEventListener("click", () => {
@@ -1904,9 +1871,10 @@
     if (state.sound) sfxCorrect();
   });
 
-  document.getElementById("btn-mascots").addEventListener("click", openMascotsDialog);
-  document.getElementById("hero-mascot-btn").addEventListener("click", openMascotsDialog);
-  document.getElementById("adv-mascot-btn").addEventListener("click", openMascotsDialog);
+  const openWardrobe = () => { activeAdventureLevel = null; showView("shop"); };
+  document.getElementById("btn-mascots").addEventListener("click", openWardrobe);
+  document.getElementById("hero-mascot-btn").addEventListener("click", openWardrobe);
+  document.getElementById("adv-mascot-btn").addEventListener("click", openWardrobe);
   document.getElementById("btn-badges").addEventListener("click", openBadgesDialog);
   document.getElementById("btn-parent").addEventListener("click", openParentDialog);
 
@@ -1918,9 +1886,7 @@
   });
 
   document.getElementById("btn-reset-progress").addEventListener("click", () => {
-    const prof = window.JULIA_MEGA.getActiveProfile();
-    const pname = prof ? prof.name : "aquest jugador";
-    if (confirm(`Segur que vols reiniciar tot el mapa, estreles, cromos i medalles de ${pname}?`)) {
+    if (confirm("Segur que vols reiniciar tot el mapa, estreles, vestits, cromos i medalles de Júlia?")) {
       state = window.JULIA_MEGA.resetActiveState(defaultState);
       updateHeaderUI(); renderAdventureMap();
       document.getElementById("dialog-parent").close();
@@ -1971,14 +1937,13 @@
     getDefaultState: () => defaultState,
     saveAndRefresh: () => { saveState(); updateHeaderUI(); },
     checkBadges,
-    openMascotsDialog,
     showView,
     sfxCorrect,
     sfxWrong,
     sfxFanfare,
     sfxPop,
     launchConfetti,
-    onProfileSwitched: (newState) => {
+    onStateRestored: (newState) => {
       state = newState;
       activeAdventureLevel = null;
       updateHeaderUI();

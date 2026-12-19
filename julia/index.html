@@ -26,12 +26,7 @@
         </span>
       </button>
 
-      <div class="header-stats" aria-label="Progrés del jugador">
-        <button type="button" id="btn-profile-switch" class="profile-pill-btn" title="Canviar o afegir jugador">
-          <span id="profile-pill-avatar" aria-hidden="true">🐞</span>
-          <span id="profile-pill-name">Júlia</span>
-          <span aria-hidden="true">▾</span>
-        </button>
+      <div class="header-stats" aria-label="Progrés de Júlia">
         <div class="stat-pill stat-stars" title="Estreles aconseguides">
           <span aria-hidden="true">⭐</span>
           <span id="stat-stars">0</span>
@@ -40,8 +35,8 @@
           <span aria-hidden="true">🔥</span>
           <span id="stat-streak">0</span>
         </div>
-        <button type="button" id="btn-mascots" class="icon-btn" title="Triar mascota" aria-label="Triar la teua mascota">
-          <span id="btn-mascot-icon" aria-hidden="true">🦄</span>
+        <button type="button" id="btn-mascots" class="icon-btn" title="El Vestidor de Júlia (vestits i complements)" aria-label="Obrir el Vestidor de Júlia">
+          <span id="btn-mascot-icon" aria-hidden="true">👗</span>
         </button>
         <button type="button" id="btn-badges" class="icon-btn" title="Àlbum de medalles" aria-label="Obrir l'àlbum de medalles">
           <span aria-hidden="true">🏆</span>
@@ -58,7 +53,7 @@
   </header>
 
   <main class="app-main">
-    <!-- PESTANYES PRINCIPALS: AVENTURA · PRÀCTICA · CROMOS FUTBOL · BOTIGA -->
+    <!-- PESTANYES PRINCIPALS: AVENTURA · PRÀCTICA · CROMOS FUTBOL · VESTIDOR DE JÚLIA -->
     <nav id="main-tabs" class="main-tabs" aria-label="Mode de joc">
       <button type="button" class="main-tab active" id="tab-adventure" data-tab="adventure">
         <span aria-hidden="true">🗺️</span> Aventura (8 Regnes)
@@ -71,10 +66,7 @@
         <span id="tab-packs-badge" class="pack-badge-pill hidden">0 🎁</span>
       </button>
       <button type="button" class="main-tab" id="tab-shop" data-tab="shop">
-        <span aria-hidden="true">🛍️</span> Botiga i Mascota
-      </button>
-      <button type="button" class="main-tab" id="tab-leaderboard" data-tab="leaderboard">
-        <span aria-hidden="true">🏆</span> Classificació
+        <span aria-hidden="true">👗</span> Vestidor i Botiga
       </button>
     </nav>
 
@@ -408,10 +400,10 @@
             👑 Sobre Llegenda (<span id="album-legend-packs-count">0</span>)
           </button>
           <button type="button" id="btn-buy-pack" class="btn-buy-pack">
-            ⭐ +1 Normal (15 ⭐)
+            ⭐ +1 Normal (10 ⭐)
           </button>
           <button type="button" id="btn-buy-legend-pack" class="btn-buy-pack" style="border-color:#fde047;color:#fde047">
-            👑 +1 Llegenda (30 ⭐)
+            👑 +1 Llegenda (20 ⭐)
           </button>
         </div>
       </div>
@@ -431,93 +423,45 @@
       <div id="album-grid" class="album-grid"></div>
     </section>
 
-    <!-- VISTA 6: BOTIGA DE PERSONALITZACIÓ I CASETA DE LA MASCOTA -->
+    <!-- VISTA 6: EL VESTIDOR DE JÚLIA (VESTITS, COMPLEMENTS, ULLERES, OBJECTES I TEMES!) -->
     <section id="view-shop" class="view" aria-labelledby="shop-title">
-      <div class="pet-house-card">
-        <div class="pet-stage">
-          <div class="pet-big-avatar" id="pet-house-avatar">🐞</div>
+      <div class="wardrobe-studio-card">
+        <div class="wardrobe-preview-stage">
+          <div class="wardrobe-avatar-box" id="wardrobe-avatar-preview"></div>
           <div>
-            <h1 id="shop-title" style="margin:0 0 4px;font-family:'Fredoka',sans-serif;font-size:1.55rem">Caseta de la Mascota 🏡</h1>
-            <div id="pet-tier-title" style="font-weight:900;color:#be185d;font-size:1.05rem">Nivell 1 · Ou Curioset</div>
-            <p id="pet-tier-desc" style="margin:4px 0 8px;font-weight:700;color:#64748b">Dona-li llaminadures perquè cresca i evolucione!</p>
-            <div style="font-weight:800;font-size:0.88rem;color:#475569" id="pet-xp-label">Experiència: 0 / 3 🍓</div>
+            <h1 id="shop-title" style="margin:0 0 4px;font-family:'Fredoka',sans-serif;font-size:1.65rem;color:#be185d">👗 El Vestidor de Júlia!</h1>
+            <p style="margin:0 0 6px;font-weight:700;color:#475569">Vesteix el teu avatar amb vestits, equipacions, diademes, ulleres i complements guanyant ⭐ a l'Aventura!</p>
+            <div id="wardrobe-count-label" style="font-weight:900;color:#7c3aed;font-size:0.95rem">👗 4 / 30 vestits i complements</div>
+            <div class="hair-picker-wrap">
+              <span style="font-weight:800;font-size:0.84rem;color:#475569">To del monyo rull:</span>
+              <div id="hair-color-picker" style="display:flex;gap:8px"></div>
+            </div>
           </div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch">
-          <button type="button" id="btn-feed-pet" class="btn-open-pack" style="font-size:0.98rem;padding:10px 16px">🍓 Donar llaminadura (5 ⭐)</button>
-          <button type="button" id="btn-shop-choose-mascot" class="diff-pill">🦄 Canviar d'animalet</button>
-        </div>
       </div>
+
+      <h2 class="shop-section-title">👗 Vestits i Equipacions</h2>
+      <div id="shop-outfits-grid" class="shop-grid"></div>
+
+      <h2 class="shop-section-title">🎀 Complements de Cabell i Barrets</h2>
+      <div id="shop-headwear-grid" class="shop-grid"></div>
+
+      <h2 class="shop-section-title">🕶️ Ulleres i Detalls Màgics</h2>
+      <div id="shop-glasses-grid" class="shop-grid"></div>
+
+      <h2 class="shop-section-title">⚽ Objectes i Amics a la Mà</h2>
+      <div id="shop-props-grid" class="shop-grid"></div>
 
       <h2 class="shop-section-title">🎨 Temes de Color per a tota l'App</h2>
       <div id="shop-themes-grid" class="shop-grid"></div>
 
-      <h2 class="shop-section-title">👑 Barrets i Complements per a la Mascota</h2>
-      <div id="shop-hats-grid" class="shop-grid"></div>
-
-      <h2 class="shop-section-title">🏷️ Títols d'Honor per al teu Perfil</h2>
+      <h2 class="shop-section-title">🏷️ Títols d'Honor de Júlia</h2>
       <div id="shop-titles-grid" class="shop-grid"></div>
 
       <h2 class="shop-section-title">🎉 Efecte de Confeti Especial en Guanyar!</h2>
       <div id="shop-confetti-grid" class="shop-grid"></div>
     </section>
-
-    <!-- VISTA 7: TAULA DE CLASSIFICACIÓ I PODI DE TOTS ELS JUGADORS -->
-    <section id="view-leaderboard" class="view" aria-labelledby="lb-title">
-      <div class="lb-hero">
-        <div>
-          <h1 id="lb-title">🏆 Classificació de Jugadors!</h1>
-          <p>Compara punts, estreles, nivells d'aventura, cromos de futbol i ratxes amb tota la família!</p>
-        </div>
-        <button type="button" id="btn-lb-add-player" class="btn-open-pack">➕ Afegir / Canviar jugador</button>
-      </div>
-
-      <div class="album-filters" id="lb-sort-filters">
-        <button type="button" class="diff-pill active" data-sort="points">🏆 Punts Totals</button>
-        <button type="button" class="diff-pill" data-sort="stars">⭐ Estreles</button>
-        <button type="button" class="diff-pill" data-sort="levels">🗺️ Nivells</button>
-        <button type="button" class="diff-pill" data-sort="cards">⚽ Cromos</button>
-        <button type="button" class="diff-pill" data-sort="streak">🔥 Millor Ratxa</button>
-        <button type="button" class="diff-pill" data-sort="blitz">⚡ Rècord 60s</button>
-      </div>
-
-      <div id="lb-podium" class="lb-podium"></div>
-
-      <div class="lb-table-card">
-        <table class="lb-table">
-          <thead>
-            <tr>
-              <th>Pos.</th>
-              <th>Jugador/a</th>
-              <th>🏆 Punts</th>
-              <th>⭐ Estreles</th>
-              <th>🗺️ Nivells</th>
-              <th>⚽ Cromos</th>
-              <th>🏅 Medalles</th>
-              <th>🔥 Ratxa</th>
-              <th>⚡ 60s</th>
-            </tr>
-          </thead>
-          <tbody id="lb-tbody"></tbody>
-        </table>
-      </div>
-      <p style="text-align:center;font-size:0.84rem;font-weight:700;color:#64748b;margin-top:12px">
-        💡 Punts Totals = Estreles (×10) + Nivells superats (×25) + Cromos diferents (×15) + Medalles (×30).
-      </p>
-    </section>
   </main>
-
-  <!-- MODAL: MASCOTES DESBLOQUEJABLES -->
-  <dialog id="dialog-mascots" class="app-dialog" aria-labelledby="mascots-dialog-title">
-    <div class="dialog-header">
-      <h3 id="mascots-dialog-title">🦄 Les Mascotes de Júlia</h3>
-      <button type="button" class="dialog-close" data-close-dialog aria-label="Tancar">✕</button>
-    </div>
-    <div class="dialog-body">
-      <p class="dialog-intro">Aconsegueix estreles jugant per a desbloquejar noves mascotes! No perds cap estrela en triar-les.</p>
-      <div id="mascots-list" class="badges-grid"></div>
-    </div>
-  </dialog>
 
   <!-- MODAL: ÀLBUM DE MEDALLES -->
   <dialog id="dialog-badges" class="app-dialog" aria-labelledby="badges-dialog-title">
@@ -547,38 +491,8 @@
         <button type="button" id="btn-open-diploma" class="submit-btn" style="padding:8px 14px;font-size:0.92rem">🏅 Diploma Imprimible</button>
         <button type="button" id="btn-export-backup" class="diff-pill">💾 Exportar Còpia</button>
         <button type="button" id="btn-import-backup" class="diff-pill">📥 Importar Còpia</button>
-        <button type="button" id="btn-reset-progress" class="danger-btn">🗑️ Reiniciar aquest jugador</button>
+        <button type="button" id="btn-reset-progress" class="danger-btn">🗑️ Reiniciar progrés de Júlia</button>
         <button type="button" class="primary-sm-btn" data-close-dialog>Tancar</button>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- MODAL: SELECTOR D'USUARIS I RÀNQUING FAMILIAR -->
-  <dialog id="dialog-profiles" class="app-dialog" aria-labelledby="profiles-dialog-title">
-    <div class="dialog-header">
-      <h3 id="profiles-dialog-title">👥 Qui juga hui?</h3>
-      <button type="button" class="dialog-close" data-close-dialog aria-label="Tancar">✕</button>
-    </div>
-    <div class="dialog-body">
-      <p class="dialog-intro">Cada jugador té el seu propi Mapa d'Aventura, estreles, cromos de futbol, tema i mascotes guardats per separat!</p>
-      <div id="profiles-grid" class="profiles-grid"></div>
-
-      <div id="new-profile-form" class="new-profile-form hidden">
-        <strong style="font-family:'Fredoka',sans-serif;font-size:1.1rem">✨ Crear nou jugador</strong>
-        <input type="text" id="new-profile-name" maxlength="18" placeholder="Nom (ex: Júlia, Papà, Mamà, Marc...)">
-        <div style="font-weight:800;font-size:0.86rem;color:#475569">Tria avatar:</div>
-        <div id="new-profile-avatars" class="picker-row"></div>
-        <div style="font-weight:800;font-size:0.86rem;color:#475569">Tria color:</div>
-        <div id="new-profile-colors" class="picker-row"></div>
-        <div style="display:flex;gap:8px;justify-content:flex-end">
-          <button type="button" id="btn-cancel-profile" class="diff-pill">Cancel·lar</button>
-          <button type="button" id="btn-save-profile" class="submit-btn" style="padding:8px 16px">Crear i jugar!</button>
-        </div>
-      </div>
-
-      <div class="ranking-box">
-        <strong style="font-family:'Fredoka',sans-serif;font-size:1.05rem;color:#92400e">🏆 Podi Familiar (Estreles i Cromos)</strong>
-        <div id="family-ranking-list"></div>
       </div>
     </div>
   </dialog>
@@ -586,12 +500,12 @@
   <!-- MODAL: OBRIR SOBRE SORPRESA DE FUTBOL -->
   <dialog id="dialog-pack" class="app-dialog" aria-labelledby="pack-dialog-title">
     <div class="dialog-header">
-      <h3 id="pack-dialog-title">⚽ Sobre Sorpresa: Barça &amp; La Roja!</h3>
+      <h3 id="pack-dialog-title">⚽ Sobre Sorpresa: 1 Cromo de Futbol!</h3>
       <button type="button" class="dialog-close" data-close-dialog aria-label="Tancar">✕</button>
     </div>
     <div class="dialog-body" style="text-align:center">
       <div id="pack-closed-stage">
-        <p class="dialog-intro">Toca el sobre brillant per a rasgar-lo i descobrir 4 cromos de futbol!</p>
+        <p class="dialog-intro">Toca el sobre brillant per a rasgar-lo i descobrir 1 cromo de futbol!</p>
         <button type="button" id="btn-rip-pack" class="pack-envelope">
           <span style="font-size:3.4rem">⚽</span>
           <span style="font-size:1.25rem;font-weight:700">SOBRE MÀGIC</span>
