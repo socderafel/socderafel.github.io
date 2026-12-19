@@ -56,7 +56,7 @@
     <!-- PESTANYES PRINCIPALS: AVENTURA · PRÀCTICA · CROMOS FUTBOL · VESTIDOR DE JÚLIA -->
     <nav id="main-tabs" class="main-tabs" aria-label="Mode de joc">
       <button type="button" class="main-tab active" id="tab-adventure" data-tab="adventure">
-        <span aria-hidden="true">🗺️</span> Aventura (8 Regnes)
+        <span aria-hidden="true">🗺️</span> Aventura (20 Regnes)
       </button>
       <button type="button" class="main-tab" id="tab-home" data-tab="home">
         <span aria-hidden="true">🎮</span> Pràctica Lliure
@@ -80,11 +80,21 @@
           <h1 id="adv-title">L'Aventura de Júlia! 🗺️</h1>
           <p id="adv-subtitle">Supera cada casella del camí per a obrir castells, cofres i regnes nous!</p>
           <div class="adv-summary-pills">
-            <span class="adv-pill" id="adv-levels-done">🏁 0 / 24 nivells</span>
-            <span class="adv-pill" id="adv-map-stars">⭐ 0 / 72 estreles del mapa</span>
+            <span class="adv-pill" id="adv-levels-done">🏁 0 / 60 nivells</span>
+            <span class="adv-pill" id="adv-map-stars">⭐ 0 / 180 estreles del mapa</span>
             <button type="button" class="diff-pill" id="btn-jump-current">▶️ Jugar el meu nivell actual</button>
             <button type="button" class="diff-pill" id="btn-super-mix">🎲 Aventura Aleatòria Mix!</button>
             <button type="button" class="wheel-btn-pill" id="btn-open-wheel">🎰 Ruleta Màgica (<span id="wheel-spins-count">1</span>)</button>
+          </div>
+          <!-- SELECTOR DE TAMANY DE SUMES I RESTES -->
+          <div class="math-size-bar" role="group" aria-label="Tamany de sumes i restes">
+            <span class="diff-label">🧮 Sumes/Restes:</span>
+            <button type="button" class="math-size-pill active" data-mathsize="mix">🎲 Aleatori</button>
+            <button type="button" class="math-size-pill" data-mathsize="1x1">1+1</button>
+            <button type="button" class="math-size-pill" data-mathsize="2x1">2+1</button>
+            <button type="button" class="math-size-pill" data-mathsize="2x2">2+2</button>
+            <button type="button" class="math-size-pill" data-mathsize="3x2">3+2</button>
+            <button type="button" class="math-size-pill" data-mathsize="3x3">3+3</button>
           </div>
           <!-- MISSIÓ DEL DIA -->
           <div class="daily-mission-bar" id="daily-mission-bar-adv">
@@ -248,7 +258,9 @@
         </div>
       </div>
 
-      <div id="tables-picker" class="tables-picker hidden" aria-label="Triar taula de multiplicar">
+      <div id="tables-picker" class="tables-picker hidden" aria-label="Configuració de Matemàtiques">
+        <div class="tables-picker-title">🧮 Tamany de les sumes i restes:</div>
+        <div class="tables-chips" id="math-size-chips" style="margin-bottom:12px"></div>
         <div class="tables-picker-title">🎯 Tria la taula que vols practicar:</div>
         <div class="tables-chips" id="tables-chips"></div>
       </div>
@@ -573,6 +585,7 @@
   <script src="./mega-data.js"></script>
   <script src="./extra-cards.js"></script>
   <script src="./extra-questions-2.js"></script>
+  <script src="./extra-questions-3.js"></script>
   <script src="./mega.js"></script>
   <script src="./app.js"></script>
 </body>

@@ -36,6 +36,7 @@
     blitzBest: 0,
     sound: true,
     level: "medium",
+    mathSize: "mix",
     selectedTable: "all",
     mascot: "🐞",
     dailyDate: todayStr(),
@@ -233,25 +234,53 @@
     return `${e},${String(c).padStart(2, "0")} €`;
   }
 
-  // ---------------- GENERADORS MATEMÀTICS (ARA AMB PISSARRA VERTICAL!) ----------------
+  // ---------------- GENERADORS MATEMÀTICS (AMB TAMANY SELECCIONABLE O ALEATORI!) ----------------
+  function pickMathPairSize() {
+    const pref = state.mathSize || "mix";
+    if (pref !== "mix") return pref;
+    if (state.level === "easy") return pick(["1x1", "2x1", "2x1", "2x2"]);
+    if (state.level === "hard") return pick(["2x1", "2x2", "3x2", "3x2", "3x3"]);
+    return pick(["1x1", "2x1", "2x1", "2x2", "2x2", "3x2", "3x3"]);
+  }
+
   function genMathSums() {
+    const sz = pickMathPairSize();
+    const withCarry = state.level !== "easy";
     let a, b, hint;
-    if (state.level === "easy") {
-      const d1 = randInt(1, 5), u1 = randInt(1, 5), d2 = randInt(1, 9 - d1), u2 = randInt(1, 9 - u1);
-      a = d1 * 10 + u1; b = d2 * 10 + u2;
-      hint = `Primer suma les unitats (${u1} + ${u2} = ${u1 + u2}), després les desenes (${d1} + ${d2} = ${d1 + d2}).`;
-    } else if (state.level === "medium") {
-      // Garantir que la majoria porten (+1) per a practicar la marca!
-      const u1 = randInt(4, 9), u2 = randInt(10 - u1, 9);
-      const d1 = randInt(1, 5), d2 = randInt(1, 8 - d1);
-      a = d1 * 10 + u1; b = d2 * 10 + u2;
-      hint = `Unitats: ${u1} + ${u2} = ${u1 + u2}. Escriu ${ (u1 + u2) % 10 } a les U i prem «+1» damunt de les D!`;
+    if (sz === "1x1") {
+      a = withCarry ? randInt(4, 9) : randInt(1, 5);
+      b = withCarry ? randInt(Math.max(2, 10 - a), 9) : randInt(1, 9 - a);
+      hint = `Suma ${a} + ${b}! Pots ajudar-te amb el comptador de boletes!`;
+    } else if (sz === "2x1") {
+      const d1 = randInt(1, 8);
+      const u1 = withCarry ? randInt(4, 9) : randInt(1, 5);
+      const u2 = withCarry ? randInt(10 - u1, 9) : randInt(1, 9 - u1);
+      a = d1 * 10 + u1; b = u2;
+      hint = `Primer suma les unitats (${u1} + ${u2} = ${u1 + u2})${u1 + u2 >= 10 ? " i marca «+1» damunt de les D!" : "!"}`;
+    } else if (sz === "2x2") {
+      if (withCarry) {
+        const u1 = randInt(4, 9), u2 = randInt(10 - u1, 9);
+        const d1 = randInt(1, 6), d2 = randInt(1, 9 - d1);
+        a = d1 * 10 + u1; b = d2 * 10 + u2;
+        hint = `Unitats: ${u1} + ${u2} = ${u1 + u2}. Escriu ${(u1 + u2) % 10} a les U i prem «+1» damunt de les D!`;
+      } else {
+        const d1 = randInt(1, 5), u1 = randInt(1, 5), d2 = randInt(1, 9 - d1), u2 = randInt(1, 9 - u1);
+        a = d1 * 10 + u1; b = d2 * 10 + u2;
+        hint = `Suma les unitats (${u1} + ${u2}) i després les desenes (${d1} + ${d2}).`;
+      }
+    } else if (sz === "3x2") {
+      a = randInt(115, 789);
+      b = randInt(14, 89);
+      hint = "Comença per la columna blava (U), marca «+1» quan passe de 9, i ves cap a l'esquerra!";
     } else {
-      a = randInt(128, 569); b = randInt(47, 389);
-      hint = "Comença per la columna blava (U), marca «+1» quan passe de 9, i segueix cap a l'esquerra!";
+      // 3x3
+      a = randInt(125, 649);
+      b = randInt(118, 999 - a);
+      hint = "Suma U → D → C i prem «+1» sempre que una columna passe de 9!";
     }
+    const szLabel = sz.replace("x", "+");
     return {
-      kicker: "Pissarra de Sumes (C · D · U)",
+      kicker: `Pissarra de Sumes (${szLabel} xifres)`,
       prompt: "Fes la suma en vertical! Toca «+1» si te n'emportes:",
       inputMode: "vertical",
       op: "+",
@@ -263,23 +292,45 @@
   }
 
   function genMathSubs() {
+    const sz = pickMathPairSize();
+    const withCarry = state.level !== "easy";
     let a, b, hint;
-    if (state.level === "easy") {
-      const d1 = randInt(3, 9), u1 = randInt(3, 9), d2 = randInt(1, d1 - 1), u2 = randInt(1, u1);
-      a = d1 * 10 + u1; b = d2 * 10 + u2;
-      hint = `Resta unitats (${u1} − ${u2} = ${u1 - u2}) i desenes (${d1} − ${d2} = ${d1 - d2}).`;
-    } else if (state.level === "medium") {
-      // Restes portant-ne (unitat de dalt menor que la de baix!)
-      const u1 = randInt(0, 6), u2 = randInt(u1 + 1, 9);
-      const d1 = randInt(3, 9), d2 = randInt(1, d1 - 2);
-      a = d1 * 10 + u1; b = d2 * 10 + u2;
-      hint = `Com que ${u1} és menor que ${u2}, compta de ${u2} fins a ${10 + u1} (= ${10 + u1 - u2}) i marca «+1» que te n'emportes a les Desenes!`;
+    if (sz === "1x1") {
+      a = randInt(5, 9);
+      b = randInt(1, a - 1);
+      hint = `Compta quant falta de ${b} fins a ${a}!`;
+    } else if (sz === "2x1") {
+      const d1 = randInt(2, 9);
+      const u1 = withCarry ? randInt(0, 6) : randInt(4, 9);
+      const u2 = withCarry ? randInt(u1 + 1, 9) : randInt(1, u1);
+      a = d1 * 10 + u1; b = u2;
+      hint = withCarry
+        ? `Com que ${u1} < ${u2}, compta de ${u2} fins a ${10 + u1} i marca «+1» a les D!`
+        : `Resta les unitats (${u1} − ${u2}) i baixa les desenes (${d1})!`;
+    } else if (sz === "2x2") {
+      if (withCarry) {
+        const u1 = randInt(0, 6), u2 = randInt(u1 + 1, 9);
+        const d1 = randInt(3, 9), d2 = randInt(1, d1 - 2);
+        a = d1 * 10 + u1; b = d2 * 10 + u2;
+        hint = `Com que ${u1} és menor que ${u2}, compta de ${u2} fins a ${10 + u1} (= ${10 + u1 - u2}) i marca «+1» a les Desenes!`;
+      } else {
+        const d1 = randInt(3, 9), u1 = randInt(3, 9), d2 = randInt(1, d1 - 1), u2 = randInt(1, u1);
+        a = d1 * 10 + u1; b = d2 * 10 + u2;
+        hint = `Resta unitats (${u1} − ${u2}) i desenes (${d1} − ${d2}).`;
+      }
+    } else if (sz === "3x2") {
+      a = randInt(145, 790);
+      b = randInt(18, 95);
+      hint = "Ves columna per columna (U → D → C) i marca «+1» quan el de dalt siga menor que el de baix!";
     } else {
-      a = randInt(180, 750); b = randInt(38, a - 25);
+      // 3x3
+      a = randInt(320, 895);
+      b = randInt(115, a - 45);
       hint = "Ves columna per columna (U → D → C) i marca «+1» quan te n'emportes!";
     }
+    const szLabel = sz.replace("x", "−");
     return {
-      kicker: "Pissarra de Restes (C · D · U)",
+      kicker: `Pissarra de Restes (${szLabel} xifres)`,
       prompt: "Fes la resta en vertical! Pots marcar «+1» si en portes:",
       inputMode: "vertical",
       op: "−",
@@ -846,6 +897,9 @@
     document.querySelectorAll(".diff-pill[data-level]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.level === state.level);
     });
+    document.querySelectorAll(".math-size-pill[data-mathsize]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.mathsize === (state.mathSize || "mix"));
+    });
     window.JULIA_MEGA.applyVisualPersonalization(state);
   }
 
@@ -872,7 +926,7 @@
     document.getElementById("modes-desc").textContent = currentSubject.desc;
 
     const picker = document.getElementById("tables-picker");
-    if (subjectId === "math") { picker.classList.remove("hidden"); renderTablesPicker(); }
+    if (subjectId === "math") { picker.classList.remove("hidden"); renderMathSizePicker(); renderTablesPicker(); }
     else { picker.classList.add("hidden"); }
 
     const grid = document.getElementById("modes-grid");
@@ -886,6 +940,28 @@
       grid.appendChild(btn);
     });
     showView("modes");
+  }
+
+  function renderMathSizePicker() {
+    const chips = document.getElementById("math-size-chips");
+    if (!chips) return;
+    chips.innerHTML = "";
+    const items = [
+      { id: "mix", label: "🎲 Aleatori (tots!)" },
+      { id: "1x1", label: "1 + 1 xifra" },
+      { id: "2x1", label: "2 + 1 xifra" },
+      { id: "2x2", label: "2 + 2 xifres" },
+      { id: "3x2", label: "3 + 2 xifres" },
+      { id: "3x3", label: "3 + 3 xifres" }
+    ];
+    items.forEach((it) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "table-chip" + ((state.mathSize || "mix") === it.id ? " active" : "");
+      b.textContent = it.label;
+      b.addEventListener("click", () => { state.mathSize = it.id; saveState(); updateHeaderUI(); renderMathSizePicker(); });
+      chips.appendChild(b);
+    });
   }
 
   function renderTablesPicker() {
@@ -1018,25 +1094,32 @@
     const padNum = (n) => String(n).padStart(cols, " ");
     const dA = padNum(q.a).split("");
     const dB = padNum(q.b).split("");
-    const hdrLabels = cols === 3
-      ? [{ t: "C", cls: "hdr-c" }, { t: "D", cls: "hdr-d" }, { t: "U", cls: "hdr-u" }]
-      : [{ t: "D", cls: "hdr-d" }, { t: "U", cls: "hdr-u" }];
+    const allHdrs = [
+      { t: "UM", cls: "hdr-m" },
+      { t: "C", cls: "hdr-c" },
+      { t: "D", cls: "hdr-d" },
+      { t: "U", cls: "hdr-u" }
+    ];
+    const hdrLabels = allHdrs.slice(allHdrs.length - cols);
 
     const stage = document.getElementById("interactive-stage");
     stage.classList.remove("hidden");
 
-    let gridHtml = `<div class="vmath-grid ${cols === 2 ? "cols-2" : ""}">`;
-    // Fila 1: Capçaleres C · D · U
+    const colsCls = cols === 1 ? "cols-1" : cols === 2 ? "cols-2" : cols === 4 ? "cols-4" : "";
+    let gridHtml = `<div class="vmath-grid ${colsCls}">`;
+    // Fila 1: Capçaleres (UM · C · D · U)
     gridHtml += `<div></div>`;
     hdrLabels.forEach((h) => { gridHtml += `<span class="vmath-col-hdr ${h.cls}">${h.t}</span>`; });
 
-    // Fila 2: Caselles clicables de "LA QUE ME N'EMPORTE" (+1)
-    gridHtml += `<div style="font-size:0.78rem;font-weight:800;color:#ea580c">Porte</div>`;
-    for (let i = 0; i < cols; i++) {
-      if (i < cols - 1) {
-        gridHtml += `<button type="button" class="carry-btn" data-carry="${i}" title="Prem si te n'emportes 1 a aquesta columna">+1</button>`;
-      } else {
-        gridHtml += `<div></div>`;
+    // Fila 2: Caselles clicables de "LA QUE ME N'EMPORTE" (+1) quan hi ha 2+ columnes
+    if (cols > 1) {
+      gridHtml += `<div style="font-size:0.78rem;font-weight:800;color:#ea580c">Porte</div>`;
+      for (let i = 0; i < cols; i++) {
+        if (i < cols - 1) {
+          gridHtml += `<button type="button" class="carry-btn" data-carry="${i}" title="Prem si te n'emportes 1 a aquesta columna">+1</button>`;
+        } else {
+          gridHtml += `<div></div>`;
+        }
       }
     }
 
@@ -1706,8 +1789,8 @@
         const firstClear = prev === 0;
         if (levelStars > prev) state.adventureStars[activeAdventureLevel.id] = levelStars;
         if (firstClear && activeAdventureLevel.castle) {
-          const isFinal = activeAdventureLevel.id === 24;
-          const bonus = isFinal ? 15 : 5;
+          const isFinal = activeAdventureLevel.id === 60;
+          const bonus = isFinal ? 25 : 5;
           legendPacksEarned += isFinal ? 2 : 1;
           spinsEarned += isFinal ? 2 : 1;
           state.stars += bonus;
@@ -1864,6 +1947,9 @@
 
   document.querySelectorAll(".diff-pill[data-level]").forEach((pill) => {
     pill.addEventListener("click", () => { state.level = pill.dataset.level; saveState(); updateHeaderUI(); });
+  });
+  document.querySelectorAll(".math-size-pill[data-mathsize]").forEach((pill) => {
+    pill.addEventListener("click", () => { state.mathSize = pill.dataset.mathsize; saveState(); updateHeaderUI(); renderMathSizePicker(); });
   });
 
   document.getElementById("btn-sound").addEventListener("click", () => {

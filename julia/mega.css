@@ -1176,3 +1176,38 @@ body[data-theme="ocean"] {
   border-radius: 14px;
   padding: 10px 12px;
 }
+
+/* ---------------- PISSARRA VERTICAL 1, 2, 3 I 4 COLUMNES + SELECTOR TAMANY ---------------- */
+.vmath-grid.cols-1 { grid-template-columns: 44px 76px; }
+.vmath-grid.cols-4 { grid-template-columns: 44px repeat(4, 58px); gap: 6px; }
+.hdr-m { background: #ede9fe; color: #5b21b6; }
+.math-size-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.math-size-bar .diff-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #475569;
+}
+.math-size-pill {
+  border: 2px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+.math-size-pill:hover { border-color: #ff6b6b; transform: translateY(-1px); }
+.math-size-pill.active {
+  background: linear-gradient(135deg, #ff6b6b, #f59e0b);
+  color: #fff;
+  border-color: transparent;
+}

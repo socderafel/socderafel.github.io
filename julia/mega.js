@@ -1087,6 +1087,7 @@
       .map((b) => b.icon).slice(0, 14).join(" ");
     const dateStr = new Date().toLocaleDateString("ca-ES", { day: "numeric", month: "long", year: "numeric" });
 
+    const totalLevels = window.JULIA_DATA.adventureKingdoms.flatMap((k) => k.levels).length;
     document.getElementById("diploma-sheet").innerHTML = `
       <div class="diploma-crown">👑🏅</div>
       <div style="font-weight:900;letter-spacing:0.12em;color:#ca8a04;font-size:0.85rem">DIPLOMA OFICIAL · 2N DE PRIMÀRIA</div>
@@ -1098,7 +1099,7 @@
       </p>
       <div class="diploma-stats-grid">
         <div class="diploma-stat">⭐ ${state.stars} Estreles</div>
-        <div class="diploma-stat">🗺️ ${lvlsCount} / 24 Nivells</div>
+        <div class="diploma-stat">🗺️ ${lvlsCount} / ${totalLevels} Nivells</div>
         <div class="diploma-stat">⚽ ${cardsCount} / ${totalCards} Cromos</div>
       </div>
       <div style="font-weight:800;color:#be185d;font-size:0.88rem">👗 ${wardOwned} / ${wardTotal} vestits i complements</div>
